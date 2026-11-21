@@ -435,7 +435,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
           <div class="project-step"><div class="step-label">Question</div><h3>What changed?</h3><p>Compare annual real GDP growth and consumer-price inflation, 2019 to 2023.</p></div>
           <div class="project-step"><div class="step-label">Method</div><h3>Public data</h3><p>Take the indicators from the World Bank API and show them in an interactive chart.</p></div>
           <div class="project-step"><div class="step-label">Finding</div><h3>Different paths</h3><p>In the same period, Turkey’s inflation was far higher than in the other four economies.</p></div>
-          <div class="project-step"><div class="step-label">Next step</div><h3>Add a model</h3><p>Add a model with stated assumptions and more variables.</p></div>
+          <div class="project-step"><div class="step-label">Next step</div><h3>Test a rule</h3><p>Done: a <a href="#taylor" onclick="document.getElementById('nav-datalab').click(); setTimeout(() => document.getElementById('taylor').scrollIntoView({behavior:'smooth'}), 60); return false;">Taylor rule check</a> compares Turkey's policy rate with a simple rule, 2019 to 2026. Next: add the inflation people expected.</p></div>
         </div>
       </div>
 
@@ -911,7 +911,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
         </table></div>
 
         <!-- Taylor rule check: policy rate vs a simple rule, built from the same TCMB / TURKSTAT data as the real-rate chart -->
-        <div class="card" id="taylor" style="margin-top:28px; margin-bottom:0;">
+        <div class="card" id="taylor" style="margin-top:28px; margin-bottom:0; scroll-margin-top:70px;">
           <h3 style="font-family:'Playfair Display', serif; font-size:19px; color:var(--accent); margin-bottom:6px;">Policy rule check: Turkey's policy rate vs a Taylor rule, 2019 to 2026</h3>
           <p style="font-size:13px; color:var(--fg-dim); line-height:1.7; margin-bottom:12px;">A Taylor rule (Taylor, 1993) gives a rough guide to where a central bank's interest rate would be if it reacted to inflation in a fixed, predictable way: when inflation rises above the target, the rate rises by more than inflation, so the real rate goes up. Here I compare that guide with the rate the TCMB actually set each month. The gap shows when policy was looser or tighter than the rule, not what the right rate was.</p>
           <div class="ff-formula" style="margin-bottom:16px;">Rule rate = r* + inflation + a x (inflation - target) + b x output gap
