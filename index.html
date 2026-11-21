@@ -889,7 +889,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
             The clearest thing I see is that Turkey's inflation is far higher than the other four countries in these years. Turn on all five countries and the CPI line for Turkey sits well above the rest. The GDP growth lines are much closer together.
           </p>
           <p style="font-size:13px; color:var(--fg-dim); text-align:justify; line-height:1.7;">
-            Limits: the chart shows a pattern, not a cause. It cannot tell me why Turkey's inflation was higher. It has no interest-rate data, so I cannot say anything about interest rates from it. It also covers only five countries and five years.
+            Limits: the chart shows a pattern, not a cause. It cannot tell me why Turkey's inflation was higher. It has no interest-rate data; the Taylor rule check further down this page adds Turkey's policy rate. It also covers only five countries and five years.
           </p>
         </div>
 
@@ -909,6 +909,53 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
             <tr><td colspan="7" style="text-align:center; color:var(--silver);">Synchronizing World Bank metrics...</td></tr>
           </tbody>
         </table></div>
+
+        <!-- Taylor rule check: policy rate vs a simple rule, built from the same TCMB / TURKSTAT data as the real-rate chart -->
+        <div class="card" id="taylor" style="margin-top:28px; margin-bottom:0;">
+          <h3 style="font-family:'Playfair Display', serif; font-size:19px; color:var(--accent); margin-bottom:6px;">Policy rule check: Turkey's policy rate vs a Taylor rule, 2019 to 2026</h3>
+          <p style="font-size:13px; color:var(--fg-dim); line-height:1.7; margin-bottom:12px;">A Taylor rule (Taylor, 1993) gives a rough guide to where a central bank's interest rate would be if it reacted to inflation in a fixed, predictable way: when inflation rises above the target, the rate rises by more than inflation, so the real rate goes up. Here I compare that guide with the rate the TCMB actually set each month. The gap shows when policy was looser or tighter than the rule, not what the right rate was.</p>
+          <div class="ff-formula" style="margin-bottom:16px;">Rule rate = r* + inflation + a x (inflation - target) + b x output gap
+Gap       = policy rate - rule rate   (below zero: looser than the rule)</div>
+
+          <div class="ff-inputs">
+            <div class="ff-field"><label for="tr-rstar">Neutral real rate r* (%)</label><input id="tr-rstar" type="number" inputmode="decimal" min="-5" max="10" step="0.5" value="2"><span class="ff-hint">Taylor used 2%. Turkey's neutral rate is not known and may be higher.</span></div>
+            <div class="ff-field"><label for="tr-target">Inflation target (%)</label><input id="tr-target" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="5"><span class="ff-hint">The TCMB's official target is 5%.</span></div>
+            <div class="ff-field"><label for="tr-a">Weight on inflation gap, a</label><input id="tr-a" type="number" inputmode="decimal" min="0" max="2" step="0.1" value="0.5"><span class="ff-hint">Taylor used 0.5. With a = 0 the rate only keeps pace with inflation.</span></div>
+            <div class="ff-field"><label for="tr-gap">Output gap assumption (% of GDP)</label><input id="tr-gap" type="number" inputmode="decimal" min="-10" max="10" step="0.5" value="0"><span class="ff-hint">Held constant for every month; weight b = 0.5.</span></div>
+          </div>
+          <div class="ff-error" id="tr-error" role="alert"></div>
+
+          <div class="ff-results">
+            <div class="ff-res key"><span class="r-title">Largest gap</span><span class="r-val" id="tr-o-min">...</span></div>
+            <div class="ff-res key"><span class="r-title">Latest gap</span><span class="r-val" id="tr-o-last">...</span></div>
+            <div class="ff-res"><span class="r-title">Months at or above the rule</span><span class="r-val" id="tr-o-above">...</span></div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="taylorChart" role="img" aria-label="Line chart of Turkey's policy rate, the Taylor rule rate and the gap between them, monthly, January 2019 to October 2026"></canvas>
+          </div>
+          <p class="chart-note">Monthly, January 2019 to October 2026. Policy rate: the TCMB one-week repo rate in force at the end of each month. Inflation: annual change in TURKSTAT's consumer price index. Same data as the real interest rate chart in Firm Finance Tools.</p>
+
+          <div class="ff-verdict" id="tr-verdict" aria-live="polite">...</div>
+
+          <div class="table-wrap"><table>
+            <thead><tr><th>Year</th><th style="text-align:right">Avg. policy rate</th><th style="text-align:right">Avg. inflation</th><th style="text-align:right">Avg. rule rate</th><th style="text-align:right">Avg. gap</th></tr></thead>
+            <tbody id="tr-table"></tbody>
+          </table></div>
+          <p class="chart-note" style="margin-top:8px;">2026 covers January to October. Values are simple averages of the months in each year, in percentage points.</p>
+
+          <div class="source-row">
+            <p style="font-size: 11px; color: var(--silver); margin: 0;"><strong>Sources:</strong> TCMB one-week repo rate; TURKSTAT CPI via TCMB (retrieved 13 November 2026). Rule: Taylor, J. B. (1993), "Discretion versus policy rules in practice".</p>
+            <button class="btn btn-outline" onclick="downloadTaylorCSV()">Download rule values (CSV)</button>
+          </div>
+
+          <div class="card" style="background: rgba(0,0,0,0.15); margin-bottom:0;">
+            <h3 style="font-family:'Playfair Display', serif; font-size:16px; color:var(--accent); margin-bottom:8px;">Limits of this check</h3>
+            <p style="font-size:13px; color:var(--fg-dim); line-height:1.7; margin-bottom:10px;">The rule was written for the United States, with inflation near 2%. When inflation is 80%, the formula asks for a rate above 100%, and no central bank would move that far that fast, so in 2022 to 2024 the size of the gap should not be read literally. The direction and timing of the gap say more than its size.</p>
+            <p style="font-size:13px; color:var(--fg-dim); line-height:1.7; margin-bottom:10px;">I use past inflation (the last twelve months), as Taylor did, not the inflation people expected. I have no monthly output gap for Turkey, so it is a single number you choose; moving it from -4 to +4 shifts the rule rate by only 4 points in total. Turkey's neutral real rate is unknown, and the answer for 2025 to 2026 depends on it and on the weight a: try a = 0 or r* = 0 and see how the latest gap changes.</p>
+            <p style="font-size:13px; color:var(--fg-dim); line-height:1.7; margin:0;">A gap shows that policy differed from a simple rule. It does not show that following the rule would have worked, or why the central bank chose otherwise.</p>
+          </div>
+        </div>
 
       </div>
     </div>
@@ -1122,7 +1169,7 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
           The chart uses two World Bank indicators: <code>NY.GDP.MKTP.KD.ZG</code> for annual real GDP growth and <code>FP.CPI.TOTL.ZG</code> for annual consumer-price inflation (CPI). The countries are Turkey, the US, Germany, the UK and Japan, and the years are 2019 to 2023. The page first shows saved values, then asks the World Bank API for the live numbers and replaces them. If the request fails, the saved values stay on screen.
         </p>
         <p style="font-size:14px; color:var(--fg-dim); line-height:1.7; text-align:justify; margin-top:14px">
-          <strong style="color:var(--fg)">Limits:</strong> The Data Lab only shows World Bank figures side by side. It has no interest-rate data and no statistical tests. It is a student project for comparing five economies, and it describes what happened without explaining why.
+          <strong style="color:var(--fg)">Limits:</strong> The World Bank chart only shows figures side by side. The Taylor rule check compares Turkey's policy rate with a simple rule, but it is a comparison, not a statistical test. It is a student project for comparing five economies, and it describes what happened without explaining why.
         </p>
       </div>
       <div class="card">
@@ -1237,6 +1284,7 @@ function show(sectionId, btnElement) {
         compChart.resize();
         updateChartDatasets();
       }
+      if (taylorChart) taylorChart.resize();
     }, 30);
   }
 }
@@ -1599,6 +1647,83 @@ function runFactoring(){
 document.querySelectorAll('.ff-field input').forEach(el => el.addEventListener('input', runFactoring));
 initRealRate();
 runFactoring();
+
+/* ---------- Taylor rule check (uses RR_DATA: month, policy rate, CPI, real rate) ---------- */
+let taylorChart = null;
+let taylorRows = [];
+function fmtGap(x){ return (x>0?'+':'') + x.toFixed(1) + ' pts'; }
+function taylorRule(cpi, rstar, target, a, gap){ return rstar + cpi + a * (cpi - target) + 0.5 * gap; }
+function runTaylor(){
+  const v = id => parseFloat(document.getElementById(id).value);
+  const rstar = v('tr-rstar'), target = v('tr-target'), a = v('tr-a'), gap = v('tr-gap');
+  const err = document.getElementById('tr-error');
+  let msg = '';
+  if ([rstar, target, a, gap].some(x => !isFinite(x))) msg = 'Please fill in every box with a number.';
+  else if (a < 0) msg = 'The weight a cannot be negative.';
+  err.textContent = msg;
+  if (msg) return;
+  taylorRows = RR_DATA.map(r => { const rule = taylorRule(r[2], rstar, target, a, gap); return { m: r[0], i: r[1], pi: r[2], rule, gap: r[1] - rule }; });
+  const min = taylorRows.reduce((x, y) => y.gap < x.gap ? y : x);
+  const last = taylorRows[taylorRows.length - 1];
+  const above = taylorRows.filter(r => r.gap >= 0).length;
+  document.getElementById('tr-o-min').textContent = fmtGap(min.gap) + ' (' + fmtMonth(min.m) + ')';
+  document.getElementById('tr-o-last').textContent = fmtGap(last.gap) + ' (' + fmtMonth(last.m) + ')';
+  document.getElementById('tr-o-above').textContent = above + ' of ' + taylorRows.length;
+  // yearly averages
+  const years = {};
+  taylorRows.forEach(r => { const y = r.m.slice(0, 4); (years[y] = years[y] || []).push(r); });
+  const avg = (arr, k) => arr.reduce((s, r) => s + r[k], 0) / arr.length;
+  document.getElementById('tr-table').innerHTML = Object.entries(years).map(([y, arr]) =>
+    '<tr><td>' + y + '</td><td style="text-align:right">' + avg(arr, 'i').toFixed(1) + '%</td><td style="text-align:right">' + avg(arr, 'pi').toFixed(1) + '%</td><td style="text-align:right">' + avg(arr, 'rule').toFixed(1) + '%</td><td style="text-align:right;color:' + (avg(arr, 'gap') < 0 ? 'var(--chart-red)' : 'var(--chart-green)') + '">' + fmtGap(avg(arr, 'gap')) + '</td></tr>').join('');
+  // plain description of what the numbers show with these settings
+  const lastYear = taylorRows.slice(-12);
+  const lastAvg = avg(lastYear, 'gap');
+  let text = 'With these settings, the policy rate was below the rule in ' + (taylorRows.length - above) + ' of ' + taylorRows.length + ' months. The gap was widest in ' + fmtMonth(min.m) + ', when the policy rate was ' + min.i.toFixed(1) + '% and inflation was ' + min.pi.toFixed(1) + '%. ';
+  text += 'Over the last twelve months the average gap was ' + fmtGap(lastAvg) + (Math.abs(lastAvg) < 2 ? ', so policy was close to the rule.' : lastAvg < 0 ? ', so policy was still looser than this rule.' : ', so policy was tighter than this rule.');
+  document.getElementById('tr-verdict').textContent = text;
+  if (taylorChart) {
+    taylorChart.data.datasets[1].data = taylorRows.map(r => r.rule);
+    taylorChart.data.datasets[2].data = taylorRows.map(r => r.gap);
+    taylorChart.update();
+  }
+}
+function initTaylor(){
+  runTaylor();
+  if (typeof Chart === 'undefined') return;
+  const ctx = document.getElementById('taylorChart').getContext('2d');
+  taylorChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: taylorRows.map(r => r.m),
+      datasets: [
+        { label: 'Policy rate (%)', data: taylorRows.map(r => r.i), borderColor: '#4a9eff', backgroundColor: '#4a9eff', borderWidth: 2, pointRadius: 0, stepped: true },
+        { label: 'Taylor rule rate (%)', data: taylorRows.map(r => r.rule), borderColor: '#c8a96e', backgroundColor: '#c8a96e', borderWidth: 2, borderDash: [6, 4], pointRadius: 0 },
+        { label: 'Gap: policy minus rule (pts)', data: taylorRows.map(r => r.gap), borderColor: '#ff6b6b', backgroundColor: 'rgba(255,107,107,0.15)', borderWidth: 1.5, pointRadius: 0, fill: 'origin' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: '#9db0c4', boxWidth: 12 } },
+        tooltip: { callbacks: { label: c => c.dataset.label.replace(/ \((%|pts)\)/, '') + ': ' + c.parsed.y.toFixed(1) + (c.datasetIndex === 2 ? ' pts' : '%') } } },
+      scales: {
+        x: { ticks: { color: '#8fa3bc', maxTicksLimit: 9, autoSkip: true }, grid: { color: 'rgba(143,163,188,0.08)' } },
+        y: { ticks: { color: '#8fa3bc', callback: v => v + '%' }, grid: { color: c => c.tick.value === 0 ? 'rgba(240,244,248,0.5)' : 'rgba(143,163,188,0.08)' } }
+      }
+    }
+  });
+}
+function downloadTaylorCSV(){
+  const v = id => document.getElementById(id).value;
+  const head = '# Taylor rule check. r*=' + v('tr-rstar') + ', target=' + v('tr-target') + ', a=' + v('tr-a') + ', output gap=' + v('tr-gap') + ', b=0.5. Sources: TCMB one-week repo rate; TURKSTAT CPI via TCMB.\n';
+  const csv = head + 'month,policy_rate,cpi_annual,rule_rate,gap\n' + taylorRows.map(r => [r.m, r.i, r.pi, r.rule.toFixed(2), r.gap.toFixed(2)].join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'turkey_taylor_rule_check.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+['tr-rstar', 'tr-target', 'tr-a', 'tr-gap'].forEach(id => document.getElementById(id).addEventListener('input', runTaylor));
+initTaylor();
 </script>
 
 <div id="pdfModalBackdrop" class="pdf-modal-backdrop" onclick="if(event.target === this) closePdfModal()" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
