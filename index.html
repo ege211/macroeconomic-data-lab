@@ -181,6 +181,17 @@ a:hover { color: var(--fg); }
 .source-list { color: var(--fg-dim); font-size: 13px; line-height: 1.8; padding-left: 19px; }
 .source-list strong { color: var(--fg); }
 .table-wrap { overflow-x: auto; }
+.bm-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media(min-width: 700px) { .bm-grid { grid-template-columns: 1fr 1fr; } }
+.bm-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; display: flex; flex-direction: column; }
+.bm-area { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.bm-item h4 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--fg); margin-bottom: 6px; line-height: 1.35; }
+.bm-q { font-size: 13px; color: var(--fg-dim); line-height: 1.6; margin-bottom: 6px; }
+.bm-m { font-size: 12px; color: var(--silver); line-height: 1.55; margin-bottom: 12px; }
+.bm-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.bm-btn { padding: 6px 12px; font-size: 12px; }
+#bm-inditex { scroll-margin-top: 70px; }
+
 .container > main, .container > aside { min-width: 0; }
 #data-sources td { min-width: 110px; }
 .chart-note { color: var(--silver); font-size: 11px; line-height: 1.5; margin-top: -14px; margin-bottom: 16px; }
@@ -399,7 +410,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
   <button role="tab" aria-selected="false" aria-controls="research" id="nav-research" onclick="show('research', this)">Essays &amp; Papers (8)</button>
   <button role="tab" aria-selected="false" aria-controls="datalab" id="nav-datalab" onclick="show('datalab', this)">Macro Data Lab</button>
   <button role="tab" aria-selected="false" aria-controls="firmfinance" id="nav-firmfinance" onclick="show('firmfinance', this)">Firm Finance Tools</button>
-  <button role="tab" aria-selected="false" aria-controls="strategy" id="nav-strategy" onclick="show('strategy', this)">Corporate Strategy</button>
+  <button role="tab" aria-selected="false" aria-controls="strategy" id="nav-strategy" onclick="show('strategy', this)">Business &amp; Management</button>
   <button role="tab" aria-selected="false" aria-controls="reading" id="nav-reading" onclick="show('reading', this)">Reading List &amp; Influences (7)</button>
   <button role="tab" aria-selected="false" aria-controls="methodology" onclick="show('methodology', this)">Methods &amp; Sources</button>
 </nav>
@@ -410,7 +421,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
     
     <div id="home" class="section active" role="tabpanel">
       <div class="section-title">Project <span>Overview</span></div>
-      <div class="section-subtitle">I am Ege, a high-school student in Istanbul applying for business and management. This site holds my independent research: 8 written pieces, 4 GitHub projects and a small World Bank data tool.</div>
+      <div class="section-subtitle">I am Ege, a high-school student in Istanbul applying for business and management. This site holds my independent research: 8 written pieces, 4 GitHub projects and a small World Bank data tool. <a href="#strategy" style="white-space:nowrap;">See the business and management work &rarr;</a></div>
       <div class="home-hero">
         <div class="home-stat">
           <div class="num">5</div>
@@ -1051,8 +1062,64 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
 
     <!-- Corporate Strategy: Inditex case study (web version of the PDF) -->
     <div id="strategy" class="section" role="tabpanel">
-      <div class="section-title">Corporate <span>Strategy</span></div>
-      <div class="section-subtitle">Inditex: competitive advantage and strategic trade-offs in global fashion retail. A short web version of my case study; the full paper with sources is in the PDF.</div>
+      <div class="section-title">Business &amp; <span>Management</span></div>
+      <div class="section-subtitle">How firms compete, finance themselves and decide where money goes: strategy, corporate finance and working capital.</div>
+
+      <div class="card" id="bm-hub">
+        <h3 style="font-family:'Playfair Display', serif; color:var(--accent); font-size:19px; margin-bottom:6px;">Business and management work on this site</h3>
+        <p style="font-size:13px; color:var(--fg-dim); line-height:1.7; margin-bottom:16px;">Six pieces about how firms decide, grouped by the area of management each one uses.</p>
+        <div class="bm-grid">
+          <div class="bm-item">
+            <div class="bm-area">Strategy</div>
+            <h4>Inditex: competitive advantage and trade-offs</h4>
+            <p class="bm-q">How does Inditex's linked system of store data, design, near-market production and logistics support its position, and what makes it fragile?</p>
+            <p class="bm-m">Porter's Five Forces, value chain, VRIO. Qualitative case study.</p>
+            <div class="bm-links"><a class="btn btn-outline bm-btn" href="#bm-inditex">Case study below</a><a class="btn btn-outline bm-btn" href="papers/Inditex-Competitive-Advantage-Strategic-Tradeoffs.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a></div>
+          </div>
+          <div class="bm-item">
+            <div class="bm-area">Corporate finance</div>
+            <h4>How investment banks use their profits</h4>
+            <p class="bm-q">How did eight US banks and advisory firms split money between capital, staff pay and shareholders, 2020 to 2024?</p>
+            <p class="bm-m">Payout and compensation ratios, CET1 capital. Hand-collected from 40 Form 10-K filings.</p>
+            <div class="bm-links"><a class="btn btn-outline bm-btn" href="https://github.com/ege211/strategic-capital-allocation-investment-banking" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn btn-outline bm-btn" href="papers/Strategic-Capital-Allocation-Investment-Banking.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a></div>
+          </div>
+          <div class="bm-item">
+            <div class="bm-area">Financial analysis</div>
+            <h4>Do annual reports predict profit margins?</h4>
+            <p class="bm-q">Does the text of 10-K reports improve forecasts of operating-margin changes beyond accounting ratios?</p>
+            <p class="bm-m">Out-of-sample forecasts for 30 US firms, 2014 to 2024, plus a discounted-cash-flow valuation.</p>
+            <div class="bm-links"><a class="btn btn-outline bm-btn" href="https://github.com/ege211/ai-assisted-equity-valuation" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </div>
+          <div class="bm-item">
+            <div class="bm-area">Investment decisions</div>
+            <h4>Arsenal FC: spending and results</h4>
+            <p class="bm-q">Does a club's spending on transfers and wages line up with its results on the pitch?</p>
+            <p class="bm-m">Ten seasons of audited Companies House accounts and 128 transfers, 2015/16 to 2024/25.</p>
+            <div class="bm-links"><a class="btn btn-outline bm-btn" href="https://github.com/ege211/sports-finance-performance" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn btn-outline bm-btn" href="papers/Arsenal-FC-Football-Finance.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a></div>
+          </div>
+          <div class="bm-item">
+            <div class="bm-area">Working capital</div>
+            <h4>Factoring cost calculator</h4>
+            <p class="bm-q">What does it cost a Turkish firm to turn an unpaid invoice into cash early when inflation is high?</p>
+            <p class="bm-m">Discount, fees and real annual cost, compared with waiting for payment.</p>
+            <div class="bm-links"><a class="btn btn-outline bm-btn" href="#firmfinance">Open the tool</a></div>
+          </div>
+          <div class="bm-item">
+            <div class="bm-area">Responsible business</div>
+            <h4>Profit First: ESG</h4>
+            <p class="bm-q">When does ESG pay for a firm, and when does it fail?</p>
+            <p class="bm-m">Position essay: reputation, cost of borrowing, EU access under CBAM, greenwashing.</p>
+            <div class="bm-links"><a class="btn btn-outline bm-btn" href="papers/ESG-Profit-First.pdf" target="_blank" rel="noopener noreferrer">Essay (PDF)</a></div>
+          </div>
+        </div>
+        <h4 style="font-family:'DM Mono', monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--silver); margin:22px 0 4px;">Work experience</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Firm</th><th>Department</th><th>When</th></tr></thead>
+          <tbody><tr><td>TEB Faktoring (TEB, BNP Paribas Group)</td><td>Finance, Budget and Reporting</td><td>August 2026</td></tr><tr><td>Tenda Technology Turkey</td><td>Trade Marketing and Commercial Operations</td><td>August 2026</td></tr><tr><td>TEB Arval (BNP Paribas Group)</td><td>Business and Sales Management</td><td>January 2026</td></tr><tr><td>Haber Tekstil Dış Ticaret</td><td>Export Department</td><td>January to February 2026</td></tr></tbody>
+        </table></div>
+      </div>
+
+      <div class="section-subtitle" id="bm-inditex" style="margin-top:8px;">Case study: Inditex, competitive advantage and strategic trade-offs in global fashion retail. A short web version of my case study; the full paper with sources is in the PDF.</div>
 
       <div class="card">
         <h3 style="font-family:'Playfair Display', serif; color:var(--accent); font-size:19px; margin-bottom:8px;">Question</h3>
@@ -1206,7 +1273,7 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
       </div>
       <div class="card" id="changelog">
         <h3 style="font-family:'Playfair Display', serif; font-size:18px; color:var(--accent); margin-bottom:10px;">Changelog</h3>
-        <ul class="source-list"><li><strong>15 Dec 2026:</strong> Added November 2026 inflation and policy rate; re-checked every earlier month against the TCMB pages. Updated the CV.</li><li><strong>1 Dec 2026:</strong> Stated the assumptions behind the factoring example (90 days, 0.5% fee).</li><li><strong>22 Nov 2026:</strong> Extended the World Bank data to 2025. Missing values now show as n/a instead of a placeholder number.</li><li><strong>21 Nov 2026:</strong> Added the Taylor rule check to the Macro Data Lab.</li><li><strong>13 Nov 2026:</strong> Added Firm Finance Tools (real interest rate chart, factoring calculator) and the Corporate Strategy tab.</li><li><strong>11 Nov 2026:</strong> Rebuilt the investment banking dataset from SEC filings after finding transcription errors.</li><li><strong>10 Nov 2026:</strong> Revised all eight papers; in three of them, replaced secondary sources with primary ones (SPK, KAP, TCMB, EU).</li><li><strong>5 Nov 2026:</strong> Corrected the number of central bank governor changes and removed the WP-01 persistence simulator and the claims based on it.</li><li><strong>2 to 4 Oct 2026:</strong> Added the Arsenal FC and investment banking papers and linked the GitHub research projects.</li><li><strong>29 Sep 2026:</strong> First version: World Bank chart and the first essays.</li></ul>
+        <ul class="source-list"><li><strong>15 Dec 2026:</strong> Renamed the Corporate Strategy tab to Business &amp; Management and added an overview of the six business pieces and work experience.  Added November 2026 inflation and policy rate; re-checked every earlier month against the TCMB pages. Updated the CV.</li><li><strong>1 Dec 2026:</strong> Stated the assumptions behind the factoring example (90 days, 0.5% fee).</li><li><strong>22 Nov 2026:</strong> Extended the World Bank data to 2025. Missing values now show as n/a instead of a placeholder number.</li><li><strong>21 Nov 2026:</strong> Added the Taylor rule check to the Macro Data Lab.</li><li><strong>13 Nov 2026:</strong> Added Firm Finance Tools (real interest rate chart, factoring calculator) and the Corporate Strategy tab.</li><li><strong>11 Nov 2026:</strong> Rebuilt the investment banking dataset from SEC filings after finding transcription errors.</li><li><strong>10 Nov 2026:</strong> Revised all eight papers; in three of them, replaced secondary sources with primary ones (SPK, KAP, TCMB, EU).</li><li><strong>5 Nov 2026:</strong> Corrected the number of central bank governor changes and removed the WP-01 persistence simulator and the claims based on it.</li><li><strong>2 to 4 Oct 2026:</strong> Added the Arsenal FC and investment banking papers and linked the GitHub research projects.</li><li><strong>29 Sep 2026:</strong> First version: World Bank chart and the first essays.</li></ul>
         <p class="chart-note" style="margin-top:10px;">The full history of every change is in the <a href="https://github.com/ege211/macroeconomic-data-lab/commits/main" target="_blank" rel="noopener noreferrer">repository's commit log</a>.</p>
       </div>
     </div>
@@ -1513,7 +1580,16 @@ function showFaqAnswer(index) {
 function showFromHash() {
   const id = location.hash.slice(1) || 'home';
   const btn = document.querySelector('nav button[aria-controls="' + id + '"]');
-  if (btn && document.getElementById(id)) show(id, btn);
+  if (btn && document.getElementById(id)) { show(id, btn); return; }
+  // An anchor inside a tab (e.g. #taylor, #bm-inditex): open its tab, then scroll to it
+  const target = document.getElementById(id);
+  const section = target && target.closest('.section');
+  const sbtn = section && document.querySelector('nav button[aria-controls="' + section.id + '"]');
+  if (sbtn) {
+    if (!section.classList.contains('active')) show(section.id, sbtn);
+    history.replaceState(null, '', '#' + id);
+    setTimeout(() => target.scrollIntoView(), 60);
+  }
 }
 window.addEventListener('hashchange', showFromHash);
 window.addEventListener('load', showFromHash);
