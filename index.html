@@ -181,6 +181,8 @@ a:hover { color: var(--fg); }
 .source-list { color: var(--fg-dim); font-size: 13px; line-height: 1.8; padding-left: 19px; }
 .source-list strong { color: var(--fg); }
 .table-wrap { overflow-x: auto; }
+.container > main, .container > aside { min-width: 0; }
+#data-sources td { min-width: 110px; }
 .chart-note { color: var(--silver); font-size: 11px; line-height: 1.5; margin-top: -14px; margin-bottom: 16px; }
 .source-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; margin-top: 20px; margin-bottom: 20px; }
 footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver); font-size: 11px; text-align: center; }
@@ -584,7 +586,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
           </div>
           <div style="font-size:13.5px; color:#334155; line-height:1.6; margin-bottom:14px;">
             <p style="margin:0 0 8px 0;"><strong>Data and method:</strong> World Bank indicators for 76 economies (1990 to 2025) and the IMF’s banking-crisis dates. For each year from 2000 to 2008, I test whether simple indicators flag a crisis one year ahead, training only on earlier years.</p>
-            <p style="margin:0;"><strong>Result and limit:</strong> Adding private credit and current-account balances raised the crises caught from 4 to 9 of 19. But all nine came in the year before 2008, and outside that year the model caught 0 of 4. So the result is unstable over time. Random forests did not beat logistic regression.</p>
+            <p style="margin:0;"><strong>Result and limit:</strong> Adding private credit and current-account balances raised the crises caught from 4 to 9 of 19. But all nine were crises that began in 2008, flagged from 2007 data, and the model caught none of the 4 crises that began in other years. So the result is unstable over time. Random forests did not beat logistic regression.</p>
           </div>
           <div class="pub-actions" style="display:flex; flex-wrap:wrap; gap:10px;">
             <a class="btn" href="https://github.com/ege211/global-financial-crisis-ews" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
@@ -1194,6 +1196,19 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
           <button class="btn btn-outline" onclick="exportDataCubeCSV()">Download the chart data (CSV)</button>
         </div>
       </div>
+      <div class="card" id="data-sources">
+        <h3 style="font-family:'Playfair Display', serif; font-size:18px; color:var(--accent); margin-bottom:10px;">Every dataset on this site</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Data</th><th>Used in</th><th>Source</th><th>Period</th><th>Retrieved</th><th>File</th></tr></thead>
+          <tbody><tr><td>Real GDP growth and CPI inflation, 5 countries</td><td>Macro Data Lab</td><td><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank Open Data API v2</a></td><td>2019 to 2025, yearly</td><td>Live on each visit; saved copy 22 Nov 2026 (World Bank update of 11 Nov 2026)</td><td>Chart data button below</td></tr><tr><td>Policy rate changes</td><td>Firm Finance Tools, Taylor rule check</td><td><a href="https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Core+Functions/Monetary+Policy/Central+Bank+Interest+Rates/1+Week+Repo" target="_blank" rel="noopener noreferrer">TCMB one-week repo rate table</a></td><td>Every change since Sep 2018</td><td>15 Dec 2026</td><td><a href="data/tcmb_policy_rate_changes.csv" download title="tcmb_policy_rate_changes.csv">Download CSV</a></td></tr><tr><td>Annual and monthly CPI inflation, Turkey</td><td>Firm Finance Tools, Taylor rule check</td><td><a href="https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Statistics/Inflation+Data" target="_blank" rel="noopener noreferrer">TURKSTAT CPI via TCMB</a></td><td>Jan 2019 to Nov 2026, monthly</td><td>15 Dec 2026</td><td><a href="data/turkstat_cpi_monthly.csv" download title="turkstat_cpi_monthly.csv">Download CSV</a></td></tr><tr><td>Policy rate, inflation and real rate by month</td><td>Firm Finance Tools, Taylor rule check</td><td>Built from the two TCMB files above</td><td>Jan 2019 to Nov 2026, monthly</td><td>15 Dec 2026</td><td><a href="data/turkey_real_policy_rate_monthly.csv" download title="turkey_real_policy_rate_monthly.csv">Download CSV</a></td></tr></tbody>
+        </table></div>
+        <p class="chart-note" style="margin-top:10px;">The policy rate for a month is the rate in force on its last day. Real rate = (1 + policy rate) / (1 + inflation) &minus; 1. Taylor rule rate = r* + inflation + a &times; (inflation &minus; target) + 0.5 &times; output gap, with r* = 2, target = 5 and a = 0.5 unless you change them. Each research project keeps its own data and code in its GitHub repository (see GitHub Projects).</p>
+      </div>
+      <div class="card" id="changelog">
+        <h3 style="font-family:'Playfair Display', serif; font-size:18px; color:var(--accent); margin-bottom:10px;">Changelog</h3>
+        <ul class="source-list"><li><strong>15 Dec 2026:</strong> Added November 2026 inflation and policy rate; re-checked every earlier month against the TCMB pages. Updated the CV.</li><li><strong>1 Dec 2026:</strong> Stated the assumptions behind the factoring example (90 days, 0.5% fee).</li><li><strong>22 Nov 2026:</strong> Extended the World Bank data to 2025. Missing values now show as n/a instead of a placeholder number.</li><li><strong>21 Nov 2026:</strong> Added the Taylor rule check to the Macro Data Lab.</li><li><strong>13 Nov 2026:</strong> Added Firm Finance Tools (real interest rate chart, factoring calculator) and the Corporate Strategy tab.</li><li><strong>11 Nov 2026:</strong> Rebuilt the investment banking dataset from SEC filings after finding transcription errors.</li><li><strong>10 Nov 2026:</strong> Revised all eight papers; in three of them, replaced secondary sources with primary ones (SPK, KAP, TCMB, EU).</li><li><strong>5 Nov 2026:</strong> Corrected the number of central bank governor changes and removed the WP-01 persistence simulator and the claims based on it.</li><li><strong>2 to 4 Oct 2026:</strong> Added the Arsenal FC and investment banking papers and linked the GitHub research projects.</li><li><strong>29 Sep 2026:</strong> First version: World Bank chart and the first essays.</li></ul>
+        <p class="chart-note" style="margin-top:10px;">The full history of every change is in the <a href="https://github.com/ege211/macroeconomic-data-lab/commits/main" target="_blank" rel="noopener noreferrer">repository's commit log</a>.</p>
+      </div>
     </div>
 
   </main>
@@ -1203,13 +1218,13 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
       <div class="header-eyebrow" style="margin-bottom:6px;">About me</div>
       <h2 style="font-family:'Playfair Display', serif; font-size:21px; color:var(--fg); margin-bottom:4px;">Ege Umut <span style="color:var(--accent)">Can</span></h2>
       <div style="font-family:'DM Mono', monospace; font-size:10.5px; color:var(--accent); margin-bottom:10px;">
-        FMV Işık High School, Istanbul · Class of 2027 · GPA 92/100
+        FMV Işık High School, Istanbul · Class of 2027 · Grade 11 GPA 90.0/100 · Grade 12 average 95.0/100 so far
       </div>
       <p style="font-size:12.5px; color:var(--fg-dim); line-height:1.65; text-align:justify; margin-bottom:10px;">
         I am a 12th-grade student at FMV Işık High School in Istanbul. I live in a country with high inflation, so I want to understand inflation, economic policy and how companies make decisions. I built this site to put my essays next to public World Bank data.
       </p>
       <div style="font-size:11.5px; color:var(--silver); margin-bottom:12px; line-height:1.6;">
-        <strong style="color:var(--fg);">AP exams:</strong> Macroeconomics (score 5) and Microeconomics, self-studied because my school offers no AP courses.<br>
+        <strong style="color:var(--fg);">AP exams:</strong> Macroeconomics (score 5) and Microeconomics (score 3), self-studied because my school offers no AP courses.<br>
         <strong style="color:var(--fg);">UK Summer School:</strong> Docklands Academy London, June 2024 and 2025 (CEFR B2, B2+ and C1)<br>
         <strong style="color:var(--fg);">Internships:</strong> TEB Faktoring (Aug 2026), TEB Arval (Jan 2026), Tenda Technology (Aug 2026), Haber Tekstil (Jan to Feb 2026). Work placements at Hazev Restaurant and Limehouse Library Hotel, London (summers 2024 and 2025).<br>
         <strong style="color:var(--fg);">Interests:</strong> school football team (3rd place, Istanbul Inter-District High School Tournament, 2024 to 2025), piano, economics and data analysis
