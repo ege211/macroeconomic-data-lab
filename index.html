@@ -1073,8 +1073,8 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
             <div class="bm-area">Strategy</div>
             <h4>Inditex: competitive advantage and trade-offs</h4>
             <p class="bm-q">How does Inditex's linked system of store data, design, near-market production and logistics support its position, and what makes it fragile?</p>
-            <p class="bm-m">Porter's Five Forces, value chain, VRIO. Qualitative case study.</p>
-            <div class="bm-links"><a class="btn btn-outline bm-btn" href="#bm-inditex">Case study below</a><a class="btn btn-outline bm-btn" href="papers/Inditex-Competitive-Advantage-Strategic-Tradeoffs.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a></div>
+            <p class="bm-m">Porter's Five Forces, value chain, VRIO, plus a check of stock levels against H&amp;M's accounts, 2019 to 2025.</p>
+            <div class="bm-links"><a class="btn btn-outline bm-btn" href="#bm-inditex">Case study below</a><a class="btn btn-outline bm-btn" href="#inv-check">Stock data check</a><a class="btn btn-outline bm-btn" href="papers/Inditex-Competitive-Advantage-Strategic-Tradeoffs.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a></div>
           </div>
           <div class="bm-item">
             <div class="bm-area">Corporate finance</div>
@@ -1144,6 +1144,29 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
         <div class="source-row" style="margin-top:8px;">
           <p style="font-size: 11px; color: var(--silver); margin: 0;">Full paper with references (Inditex, Reuters, Baker, Sull and Turconi, Caro et al., Goldratt and Cox).</p>
           <a class="btn btn-outline" href="papers/Inditex-Competitive-Advantage-Strategic-Tradeoffs.pdf" target="_blank" rel="noopener noreferrer">Read the full case study (PDF)</a>
+        </div>
+        <div id="inv-check" style="margin-top:26px; padding-top:18px; border-top:1px solid var(--border); scroll-margin-top:70px;">
+        <h3 style="font-family:'Playfair Display', serif; color:var(--accent); font-size:19px; margin-bottom:8px;">Data check: how much stock do Inditex and H&amp;M hold?</h3>
+        <p style="font-size:14px; color:var(--fg-dim); line-height:1.75; margin-bottom:12px;">This check was added in December 2026, after the paper. The case argues that Inditex's fast link between store data and production lets it run on less stock. The published accounts of Inditex and H&amp;M for fiscal years 2019 to 2025 make that claim measurable.</p>
+        <div class="ff-formula">Days of inventory = year-end inventories / cost of sales x 365</div>
+        <p style="font-size:14px; color:var(--fg-dim); line-height:1.75; margin:10px 0 12px;">This is how many days of cost of sales the stock held at year end would cover. Fewer days means less stock relative to what the company sells.</p>
+        <div class="chart-container" style="height:280px;"><canvas id="invChart" role="img" aria-label="Line chart of days of inventory, Inditex and H&amp;M, fiscal years 2019 to 2025"></canvas></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Fiscal year</th><th>Inditex days</th><th>H&amp;M days</th><th>Inditex stock / sales</th><th>H&amp;M stock / sales</th></tr></thead>
+          <tbody><tr><td>2019</td><td>66</td><td>125</td><td>8.0%</td><td>16.3%</td></tr><tr><td>2020</td><td>94</td><td>149</td><td>11.4%</td><td>20.4%</td></tr><tr><td>2021</td><td>93</td><td>145</td><td>11.0%</td><td>18.7%</td></tr><tr><td>2022</td><td>83</td><td>141</td><td>9.8%</td><td>19.0%</td></tr><tr><td>2023</td><td>71</td><td>118</td><td>8.3%</td><td>15.8%</td></tr><tr><td>2024</td><td>74</td><td>135</td><td>8.6%</td><td>17.2%</td></tr><tr><td>2025</td><td>71</td><td>122</td><td>8.2%</td><td>15.5%</td></tr></tbody>
+        </table></div>
+        <h3 style="font-family:'Playfair Display', serif; color:var(--accent); font-size:17px; margin:18px 0 8px;">What the numbers show</h3>
+        <p style="font-size:14px; color:var(--fg-dim); line-height:1.75; margin-bottom:12px;">In every year from 2019 to 2025, Inditex's year-end stock covered fewer days of cost of sales than H&amp;M's: 66 to 94 days, against 118 to 149. Measured against sales, Inditex's stock was 8.0% to 11.4% of a year's sales and H&amp;M's 15.5% to 20.4%. Both peaked in 2020, the first COVID-19 year, when shops were closed for long periods.</p>
+        <h3 style="font-family:'Playfair Display', serif; color:var(--accent); font-size:17px; margin:18px 0 8px;">What they do not show</h3>
+        <ul class="source-list" style="margin-bottom:12px;">
+          <li><strong>Different cost definitions.</strong> H&amp;M's cost of goods sold also includes buying-department staff, IT, distribution-centre handling and shipping to stores. Inditex's cost of sales is mainly the cost of buying and making the goods. On its own, H&amp;M's wider definition makes its days look lower, not higher. For the same reason the two gross margins are not compared here.</li>
+          <li><strong>Different year-ends.</strong> Inditex's year ends on 31 January, after the winter sales; H&amp;M's on 30 November, before Christmas, when shops normally hold extra stock. This can make H&amp;M's year-end stock look higher. Quarterly balance sheets would be needed to remove this effect.</li>
+          <li><strong>Two companies, one date a year.</strong> The comparison shows a difference in stock levels. It does not show that Inditex's business model causes it.</li>
+        </ul>
+        <div class="source-row" style="margin-top:8px;">
+          <p style="font-size: 11px; color: var(--silver); margin: 0;"><strong>Sources:</strong> Inditex annual reports and full-year results, FY2019 to FY2025; H&amp;M full-year reports, FY2019 to FY2025 (consolidated income statement and balance sheet). Each year's figures come from the company's own report; the file lists the report and link for every row. Retrieved 15 December 2026.</p>
+          <a class="btn btn-outline" href="data/inditex_hm_inventory.csv" download>Download the data (CSV)</a>
+        </div>
         </div>
       </div>
     </div>
@@ -1267,13 +1290,13 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
         <h3 style="font-family:'Playfair Display', serif; font-size:18px; color:var(--accent); margin-bottom:10px;">Every dataset on this site</h3>
         <div class="table-wrap"><table>
           <thead><tr><th>Data</th><th>Used in</th><th>Source</th><th>Period</th><th>Retrieved</th><th>File</th></tr></thead>
-          <tbody><tr><td>Real GDP growth and CPI inflation, 5 countries</td><td>Macro Data Lab</td><td><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank Open Data API v2</a></td><td>2019 to 2025, yearly</td><td>Live on each visit; saved copy 22 Nov 2026 (World Bank update of 11 Nov 2026)</td><td>Chart data button below</td></tr><tr><td>Policy rate changes</td><td>Firm Finance Tools, Taylor rule check</td><td><a href="https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Core+Functions/Monetary+Policy/Central+Bank+Interest+Rates/1+Week+Repo" target="_blank" rel="noopener noreferrer">TCMB one-week repo rate table</a></td><td>Every change since Sep 2018</td><td>15 Dec 2026</td><td><a href="data/tcmb_policy_rate_changes.csv" download title="tcmb_policy_rate_changes.csv">Download CSV</a></td></tr><tr><td>Annual and monthly CPI inflation, Turkey</td><td>Firm Finance Tools, Taylor rule check</td><td><a href="https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Statistics/Inflation+Data" target="_blank" rel="noopener noreferrer">TURKSTAT CPI via TCMB</a></td><td>Jan 2019 to Nov 2026, monthly</td><td>15 Dec 2026</td><td><a href="data/turkstat_cpi_monthly.csv" download title="turkstat_cpi_monthly.csv">Download CSV</a></td></tr><tr><td>Policy rate, inflation and real rate by month</td><td>Firm Finance Tools, Taylor rule check</td><td>Built from the two TCMB files above</td><td>Jan 2019 to Nov 2026, monthly</td><td>15 Dec 2026</td><td><a href="data/turkey_real_policy_rate_monthly.csv" download title="turkey_real_policy_rate_monthly.csv">Download CSV</a></td></tr></tbody>
+          <tbody><tr><td>Real GDP growth and CPI inflation, 5 countries</td><td>Macro Data Lab</td><td><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank Open Data API v2</a></td><td>2019 to 2025, yearly</td><td>Live on each visit; saved copy 22 Nov 2026 (World Bank update of 11 Nov 2026)</td><td>Chart data button below</td></tr><tr><td>Policy rate changes</td><td>Firm Finance Tools, Taylor rule check</td><td><a href="https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Core+Functions/Monetary+Policy/Central+Bank+Interest+Rates/1+Week+Repo" target="_blank" rel="noopener noreferrer">TCMB one-week repo rate table</a></td><td>Every change since Sep 2018</td><td>15 Dec 2026</td><td><a href="data/tcmb_policy_rate_changes.csv" download title="tcmb_policy_rate_changes.csv">Download CSV</a></td></tr><tr><td>Annual and monthly CPI inflation, Turkey</td><td>Firm Finance Tools, Taylor rule check</td><td><a href="https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Statistics/Inflation+Data" target="_blank" rel="noopener noreferrer">TURKSTAT CPI via TCMB</a></td><td>Jan 2019 to Nov 2026, monthly</td><td>15 Dec 2026</td><td><a href="data/turkstat_cpi_monthly.csv" download title="turkstat_cpi_monthly.csv">Download CSV</a></td></tr><tr><td>Policy rate, inflation and real rate by month</td><td>Firm Finance Tools, Taylor rule check</td><td>Built from the two TCMB files above</td><td>Jan 2019 to Nov 2026, monthly</td><td>15 Dec 2026</td><td><a href="data/turkey_real_policy_rate_monthly.csv" download title="turkey_real_policy_rate_monthly.csv">Download CSV</a></td></tr><tr><td>Net sales, cost of sales and inventories, Inditex and H&amp;M</td><td>Business &amp; Management (Inditex data check)</td><td>Company annual and full-year reports</td><td>Fiscal years 2019 to 2025</td><td>15 Dec 2026</td><td><a href="data/inditex_hm_inventory.csv" download title="inditex_hm_inventory.csv">Download CSV</a></td></tr></tbody>
         </table></div>
         <p class="chart-note" style="margin-top:10px;">The policy rate for a month is the rate in force on its last day. Real rate = (1 + policy rate) / (1 + inflation) &minus; 1. Taylor rule rate = r* + inflation + a &times; (inflation &minus; target) + 0.5 &times; output gap, with r* = 2, target = 5 and a = 0.5 unless you change them. Each research project keeps its own data and code in its GitHub repository (see GitHub Projects).</p>
       </div>
       <div class="card" id="changelog">
         <h3 style="font-family:'Playfair Display', serif; font-size:18px; color:var(--accent); margin-bottom:10px;">Changelog</h3>
-        <ul class="source-list"><li><strong>15 Dec 2026:</strong> Renamed the Corporate Strategy tab to Business &amp; Management and added an overview of the six business pieces and work experience.  Added November 2026 inflation and policy rate; re-checked every earlier month against the TCMB pages. Updated the CV.</li><li><strong>1 Dec 2026:</strong> Stated the assumptions behind the factoring example (90 days, 0.5% fee).</li><li><strong>22 Nov 2026:</strong> Extended the World Bank data to 2025. Missing values now show as n/a instead of a placeholder number.</li><li><strong>21 Nov 2026:</strong> Added the Taylor rule check to the Macro Data Lab.</li><li><strong>13 Nov 2026:</strong> Added Firm Finance Tools (real interest rate chart, factoring calculator) and the Corporate Strategy tab.</li><li><strong>11 Nov 2026:</strong> Rebuilt the investment banking dataset from SEC filings after finding transcription errors.</li><li><strong>10 Nov 2026:</strong> Revised all eight papers; in three of them, replaced secondary sources with primary ones (SPK, KAP, TCMB, EU).</li><li><strong>5 Nov 2026:</strong> Corrected the number of central bank governor changes and removed the WP-01 persistence simulator and the claims based on it.</li><li><strong>2 to 4 Oct 2026:</strong> Added the Arsenal FC and investment banking papers and linked the GitHub research projects.</li><li><strong>29 Sep 2026:</strong> First version: World Bank chart and the first essays.</li></ul>
+        <ul class="source-list"><li><strong>15 Dec 2026:</strong> Added a data check to the Inditex case: days of inventory at Inditex and H&amp;M, 2019 to 2025, from the companies' reports. Renamed the Corporate Strategy tab to Business &amp; Management and added an overview of the six business pieces and work experience.  Added November 2026 inflation and policy rate; re-checked every earlier month against the TCMB pages. Updated the CV.</li><li><strong>1 Dec 2026:</strong> Stated the assumptions behind the factoring example (90 days, 0.5% fee).</li><li><strong>22 Nov 2026:</strong> Extended the World Bank data to 2025. Missing values now show as n/a instead of a placeholder number.</li><li><strong>21 Nov 2026:</strong> Added the Taylor rule check to the Macro Data Lab.</li><li><strong>13 Nov 2026:</strong> Added Firm Finance Tools (real interest rate chart, factoring calculator) and the Corporate Strategy tab.</li><li><strong>11 Nov 2026:</strong> Rebuilt the investment banking dataset from SEC filings after finding transcription errors.</li><li><strong>10 Nov 2026:</strong> Revised all eight papers; in three of them, replaced secondary sources with primary ones (SPK, KAP, TCMB, EU).</li><li><strong>5 Nov 2026:</strong> Corrected the number of central bank governor changes and removed the WP-01 persistence simulator and the claims based on it.</li><li><strong>2 to 4 Oct 2026:</strong> Added the Arsenal FC and investment banking papers and linked the GitHub research projects.</li><li><strong>29 Sep 2026:</strong> First version: World Bank chart and the first essays.</li></ul>
         <p class="chart-note" style="margin-top:10px;">The full history of every change is in the <a href="https://github.com/ege211/macroeconomic-data-lab/commits/main" target="_blank" rel="noopener noreferrer">repository's commit log</a>.</p>
       </div>
     </div>
@@ -1363,6 +1386,9 @@ function show(sectionId, btnElement) {
   btnElement.setAttribute('aria-selected', 'true');
   if (location.hash !== '#' + sectionId) {
     history.replaceState(null, '', sectionId === 'home' ? location.pathname : '#' + sectionId);
+  }
+  if (sectionId === 'strategy' && invChart) {
+    setTimeout(() => invChart.resize(), 30);
   }
   if (sectionId === 'firmfinance' && realRateChart) {
     setTimeout(() => realRateChart.resize(), 30);
@@ -1827,6 +1853,31 @@ function downloadTaylorCSV(){
 }
 ['tr-rstar', 'tr-target', 'tr-a', 'tr-gap'].forEach(id => document.getElementById(id).addEventListener('input', runTaylor));
 initTaylor();
+
+// Inditex vs H&M days of inventory (data/inditex_hm_inventory.csv)
+const INV_DATA = {"years": [2019, 2020, 2021, 2022, 2023, 2024, 2025], "ix": [66.4, 94.0, 93.3, 83.1, 71.3, 74.4, 71.3], "hm": [125.2, 149.2, 144.9, 140.7, 118.4, 134.9, 121.5]};
+let invChart = null;
+function initInvChart(){
+  if (typeof Chart === 'undefined') return;
+  invChart = new Chart(document.getElementById('invChart').getContext('2d'), {
+    type: 'line',
+    data: { labels: INV_DATA.years.map(String), datasets: [
+      { label: 'Inditex', data: INV_DATA.ix, borderColor: '#c8a96e', backgroundColor: '#c8a96e', borderWidth: 2, pointRadius: 3 },
+      { label: 'H&M', data: INV_DATA.hm, borderColor: '#4a9eff', backgroundColor: '#4a9eff', borderWidth: 2, pointRadius: 3 }
+    ] },
+    options: {
+      responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: '#9db0c4', boxWidth: 12 } },
+        tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y.toFixed(0) + ' days' } } },
+      scales: {
+        x: { ticks: { color: '#8fa3bc' }, grid: { color: 'rgba(143,163,188,0.08)' } },
+        y: { beginAtZero: true, ticks: { color: '#8fa3bc', callback: v => v + ' d' }, grid: { color: 'rgba(143,163,188,0.08)' },
+             title: { display: true, text: 'Days of inventory', color: '#8fa3bc' } }
+      }
+    }
+  });
+}
+initInvChart();
 </script>
 
 <div id="pdfModalBackdrop" class="pdf-modal-backdrop" onclick="if(event.target === this) closePdfModal()" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
