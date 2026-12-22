@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Macroeconomic Data Lab | Student Research Portfolio</title>
+<title>Ege Umut Can | Business and Economics Research Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Student research portfolio by Ege Umut Can: essays on Turkey's inflation and central bank, four GitHub data projects, a World Bank data lab and firm finance tools.">
+<meta name="description" content="Ege Umut Can, student in Istanbul: independent research on how firms and central banks make decisions, with company filings, public data, code and the limits of each result.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Macroeconomic Data Lab | Ege Umut Can">
-<meta property="og:description" content="Essays on Turkey's inflation and central bank, four GitHub data projects, a World Bank data lab and firm finance tools.">
+<meta property="og:title" content="Ege Umut Can | Business and Economics Research Portfolio">
+<meta property="og:description" content="Ege Umut Can, student in Istanbul: independent research on how firms and central banks make decisions, with company filings, public data, code and the limits of each result.">
 <meta property="og:url" content="https://ege211.github.io/macroeconomic-data-lab/">
 <meta property="og:image" content="https://ege211.github.io/macroeconomic-data-lab/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -55,7 +55,7 @@ header {
 }
 .header-eyebrow {
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -83,13 +83,12 @@ nav button {
   background: none;
   border: none;
   color: var(--fg-dim);
-  padding: 18px 24px;
+  padding: 18px 15px;
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   border-bottom: 2px solid transparent;
-  transition: all 0.2s;
   white-space: nowrap;
 }
 nav button:hover { color: var(--fg); }
@@ -111,18 +110,12 @@ nav button.active {
 
 .card { background: var(--surface); border: 1px solid var(--border); padding: 30px; border-radius: 4px; margin-bottom: 30px; }
 
-.home-hero { display: flex; flex-direction: column; gap: 24px; background: var(--surface); border: 1px solid var(--border); padding: 32px; border-radius: 4px; }
-@media(min-width: 600px) { .home-hero { flex-direction: row; flex-wrap: wrap; align-items: center; } .home-stat { flex: 1 1 0; } .home-stat:nth-child(3) { border-right: 0; } }
-.home-stat { text-align: center; padding: 10px 20px; border-right: 1px solid rgba(255,255,255,0.05); min-width: 140px; }
-.home-stat .num { font-family: 'Playfair Display', serif; font-size: 42px; color: var(--accent); font-weight: 700; line-height: 1; margin-bottom: 6px; }
-.home-stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--silver); line-height: 1.3; }
-.home-text { flex: 1 1 100%; font-size: 15px; color: var(--fg-dim); line-height: 1.7; text-align: left; }
 
 .pub-card { background: rgba(0,0,0,0.1); padding: 24px; border-radius: 4px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.02); }
 .pub-metadata { font-family: 'DM Mono', monospace; font-size: 11px; display: flex; gap: 16px; color: var(--accent); margin-bottom: 12px; }
 .pub-title { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 6px; font-weight: 600; }
 .pub-author { font-size: 12px; color: var(--silver); margin-bottom: 14px; }
-.pub-abstract { font-size: 13px; color: var(--fg-dim); text-align: justify; background: rgba(255,255,255,0.01); padding: 16px; border-left: 3px solid var(--accent); margin-bottom: 16px; line-height: 1.6; }
+.pub-abstract { font-size: 13px; color: var(--fg-dim); background: rgba(255,255,255,0.01); padding: 16px; border-left: 3px solid var(--accent); margin-bottom: 16px; line-height: 1.6; }
 .pub-taxonomies { display: flex; gap: 6px; margin-bottom: 16px; }
 .pub-taxonomies span { background: var(--navy-mid); font-family: 'DM Mono', monospace; font-size: 11px; padding: 2px 8px; color: var(--accent); border-radius: 2px; }
 
@@ -163,20 +156,9 @@ td.highlight { font-family: 'DM Mono', monospace; color: var(--fg); font-weight:
 .btn:hover { background: var(--accent-light); transform: translateY(-1px); }
 .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 8px 16px; font-size: 12px; font-weight: 500; }
 
-.chat-box { height: 260px; overflow-y: auto; border: 1px solid var(--border); padding: 15px; background: rgba(0,0,0,0.15); border-radius: 4px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
-.msg { padding: 10px 14px; border-radius: 4px; max-width: 85%; line-height: 1.5; }
-.msg.system { background: var(--surface2); color: var(--fg-dim); align-self: flex-start; border-left: 2px solid var(--accent); }
-.msg.user { background: var(--navy-light); color: var(--fg); align-self: flex-end; }
-.chat-input-row { display: flex; gap: 10px; }
-.chat-input { flex: 1; background: var(--navy-mid); border: 1px solid var(--border); color: var(--fg); padding: 12px; border-radius: 4px; font-size: 13px; }
 
 a { color: var(--accent-light); }
 a:hover { color: var(--fg); }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
-.project-step { background: rgba(0,0,0,0.12); border: 1px solid rgba(255,255,255,0.05); padding: 16px; border-radius: 4px; }
-.project-step .step-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
-.project-step h3 { font-family: 'Playfair Display', serif; font-size: 17px; margin: 5px 0 7px; }
-.project-step p { color: var(--fg-dim); font-size: 12px; line-height: 1.6; }
 .research-question { border-left: 3px solid var(--accent); background: rgba(200,169,110,0.06); padding: 16px; color: var(--fg-dim); font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
 .source-list { color: var(--fg-dim); font-size: 13px; line-height: 1.8; padding-left: 19px; }
 .source-list strong { color: var(--fg); }
@@ -223,9 +205,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
   nav { justify-content: flex-start; }
   nav button { padding: 14px 16px; font-size: 13px; }
   .container { margin: 24px auto; padding: 0 14px; gap: 20px; }
-  .card, .home-hero { padding: 20px; }
-  .project-grid { grid-template-columns: 1fr; }
-  .home-stat { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .card { padding: 20px; }
   .source-row { align-items: flex-start; flex-direction: column; }
   .source-row .btn { width: 100%; }
 }
@@ -384,34 +364,78 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
   font-size: 13.5px;
   color: var(--fg-dim);
   line-height: 1.7;
-  text-align: justify;
   margin-bottom: 12px;
 }
+
+/* front page */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+header p { font-size: 16px; }
+.author-badge { flex-wrap: wrap; justify-content: center; font-size: 12px; }
+.author-badge a { color: var(--accent-light); font-weight: 600; }
+.card-h { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--accent); margin-bottom: 12px; }
+.body-p { font-size: 15px; color: var(--fg-dim); line-height: 1.7; }
+.body-p + .body-p { margin-top: 12px; }
+#home .section-subtitle { font-size: 16px; line-height: 1.65; }
+.feature { border-top: 3px solid var(--accent); margin-bottom: 14px; }
+.feature h3 { font-family: 'Playfair Display', serif; font-size: 23px; line-height: 1.3; margin-bottom: 14px; }
+.feature p { font-size: 14.5px; color: var(--fg-dim); line-height: 1.65; margin-bottom: 10px; }
+.feature strong, .result-grid strong { color: var(--fg); font-weight: 600; }
+.feature-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media(min-width: 760px) { .feature-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.feature-nums .f-num { white-space: nowrap; }
+.feature-nums { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 14px; }
+.feature-chart { height: 270px; margin-bottom: 14px; }
+.f-num { display: block; font-variant-numeric: lining-nums; font-family: 'Playfair Display', serif; font-size: 27px; line-height: 1.2; color: var(--accent-light); font-weight: 600; }
+.f-num.blue { color: #7db8ff; }
+.f-lab { display: block; font-size: 12.5px; color: var(--fg-dim); margin-bottom: 10px; }
+.result-grid { margin-bottom: 30px; }
+.result-grid h4 { font-size: 18px; margin-bottom: 10px; }
+.result-grid .bm-q { font-size: 14px; }
+.result-grid .bm-m { font-size: 13.5px; color: var(--fg-dim); }
+.fixes { font-size: 14.5px; }
+.fixes li { margin-bottom: 8px; }
+.fixes span { color: var(--silver); font-size: 12.5px; white-space: nowrap; }
+.repo-card { border: 1px solid var(--border); background: var(--surface); margin-bottom: 0; }
+.repo-card .pub-metadata { flex-wrap: wrap; gap: 8px; }
+.repo-tag { background: var(--navy-mid); padding: 3px 10px; border-radius: 12px; }
+.repo-body { font-size: 14px; color: var(--fg-dim); line-height: 1.65; margin-bottom: 14px; }
+.repo-body p + p { margin-top: 8px; }
+.repo-body strong, .research-question strong { color: var(--fg); }
+.about-facts { font-size: 13px; color: var(--fg-dim); margin-bottom: 14px; line-height: 1.65; }
+#faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+#faq summary { cursor: pointer; font-size: 14.5px; color: var(--fg); }
+#faq details p { font-size: 14px; color: var(--fg-dim); line-height: 1.7; margin-top: 8px; }
+.section { scroll-margin-top: 100px; }
+#changelog, #data-sources, #faq, #taylor { scroll-margin-top: 70px; }
+@media(max-width: 600px) { .author-badge { border-radius: 8px; flex-direction: column; gap: 4px; } .author-badge .sep { display: none; } .feature h3 { font-size: 20px; } nav button { padding: 14px 14px; } }
+@media(prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <header role="banner">
-  <div class="header-eyebrow">Independent Student Research Portfolio</div>
-  <h1>Macroeconomic Data <span>Lab</span></h1>
-  <p>World Bank data &nbsp;·&nbsp; Company filings &nbsp;·&nbsp; Written research</p>
+  <div class="header-eyebrow">Macroeconomic Data Lab · Student research portfolio</div>
+  <h1>Ege Umut <span>Can</span></h1>
+  <p>Independent research on how firms and central banks make decisions</p>
   <div class="author-badge">
-    <span>By <strong>Ege Umut Can</strong></span>
-    <span>·</span>
     <span>FMV Işık High School, Istanbul (Class of 2027)</span>
-    <span>·</span>
-    <a href="#" onclick="openPdfModal('papers/Ege-Umut-Can-Academic-CV.pdf', 'Ege Umut Can: Academic CV (English)'); return false;" style="color:var(--accent); text-decoration:none; font-weight:600;">Academic CV (EN)</a>
+    <span class="sep">·</span>
+    <span>Applying for business and management</span>
+    <span class="sep">·</span>
+    <a href="papers/Ege-Umut-Can-Academic-CV.pdf" onclick="openPdfModal('papers/Ege-Umut-Can-Academic-CV.pdf', 'Ege Umut Can: Academic CV (English)'); return false;">Academic CV</a>
+    <span class="sep">·</span>
+    <a href="https://github.com/ege211" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </header>
 
 <nav role="tablist" aria-label="Project sections">
   <button class="active" role="tab" aria-selected="true" aria-controls="home" onclick="show('home', this)">Overview</button>
+  <button role="tab" aria-selected="false" aria-controls="strategy" id="nav-strategy" onclick="show('strategy', this)">Business &amp; Management</button>
   <button role="tab" aria-selected="false" aria-controls="coderepos" id="nav-coderepos" onclick="show('coderepos', this)">GitHub Projects (4)</button>
   <button role="tab" aria-selected="false" aria-controls="research" id="nav-research" onclick="show('research', this)">Essays &amp; Papers (8)</button>
   <button role="tab" aria-selected="false" aria-controls="datalab" id="nav-datalab" onclick="show('datalab', this)">Macro Data Lab</button>
   <button role="tab" aria-selected="false" aria-controls="firmfinance" id="nav-firmfinance" onclick="show('firmfinance', this)">Firm Finance Tools</button>
-  <button role="tab" aria-selected="false" aria-controls="strategy" id="nav-strategy" onclick="show('strategy', this)">Business &amp; Management</button>
-  <button role="tab" aria-selected="false" aria-controls="reading" id="nav-reading" onclick="show('reading', this)">Reading List &amp; Influences (7)</button>
+  <button role="tab" aria-selected="false" aria-controls="reading" id="nav-reading" onclick="show('reading', this)">Reading List (7)</button>
   <button role="tab" aria-selected="false" aria-controls="methodology" onclick="show('methodology', this)">Methods &amp; Sources</button>
 </nav>
 
@@ -420,46 +444,85 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
   <main role="main">
     
     <div id="home" class="section active" role="tabpanel">
-      <div class="section-title">Project <span>Overview</span></div>
-      <div class="section-subtitle">I am Ege, a high-school student in Istanbul applying for business and management. This site holds my independent research: 8 written pieces, 4 GitHub projects and a small World Bank data tool. <a href="#strategy" style="white-space:nowrap;">See the business and management work &rarr;</a></div>
-      <div class="home-hero">
-        <div class="home-stat">
-          <div class="num">5</div>
-          <div class="label">Economies compared</div>
+      <div class="section-title">Start <span>here</span></div>
+      <div class="section-subtitle">I am Ege, a high-school student in Istanbul applying for business and management. If you only have two minutes, read these five results. Each one gives the question, what I found and what the evidence cannot show.</div>
+
+      <article class="card feature">
+        <div class="bm-area">Strategy and operations · Inditex case study</div>
+        <h3>How much stock does Zara's owner hold, compared with H&amp;M?</h3>
+        <div class="feature-body">
+          <div>
+            <div class="feature-nums">
+              <div><span class="f-num">71 days</span><span class="f-lab">Inditex, 2025</span></div>
+              <div><span class="f-num blue">122 days</span><span class="f-lab">H&amp;M, 2025</span></div>
+            </div>
+            <p><strong>Found:</strong> in every year from 2019 to 2025, Inditex's year-end stock covered fewer days of cost of sales than H&amp;M's.</p>
+            <p><strong>Limit:</strong> the two companies close their books at different points in the season and define cost of sales differently. A gap in stock levels does not show that Inditex's business model causes it.</p>
+          </div>
+          <div class="chart-container feature-chart"><canvas id="homeInvChart" role="img" aria-label="Line chart of days of inventory, 2019 to 2025. Inditex stays between 66 and 94 days, H&amp;M between 118 and 149."></canvas></div>
         </div>
-        <div class="home-stat">
-          <div class="num">4</div>
-          <div class="label">GitHub Projects</div>
-        </div>
-        <div class="home-stat">
-          <div class="num">8</div>
-          <div class="label">Essays &amp; Papers</div>
-        </div>
-        <div class="home-text">
-          The Data Lab shows annual real GDP growth and consumer-price inflation for Turkey, the United States, Germany, the United Kingdom and Japan, taken from the World Bank API. The <a href="#research" onclick="document.getElementById('nav-research').click(); return false;">Essays &amp; Papers</a> tab has my eight essays, papers and case studies.
-        </div>
+        <div class="bm-links"><a class="btn bm-btn" href="#inv-check">See the data check</a><a class="btn btn-outline bm-btn" href="#bm-inditex">Read the case study</a></div>
+      </article>
+
+      <div class="bm-grid result-grid">
+        <article class="bm-item">
+          <div class="bm-area">Corporate finance</div>
+          <h4>What do investment banks do with their money when fees fall?</h4>
+          <div class="f-num">59% &rarr; 84%</div><div class="f-lab">Staff pay as a share of revenue at Moelis, 2021 to 2023</div>
+          <p class="bm-q"><strong>Found:</strong> in the 2023 slowdown the advisory boutiques kept paying staff while fees fell, and Lazard and Moelis made operating losses. Data collected by hand from 40 Form 10-K filings.</p>
+          <p class="bm-m"><strong>Limit:</strong> eight firms over five years show what they did, not why.</p>
+          <div class="bm-links"><a class="btn btn-outline bm-btn" href="papers/Strategic-Capital-Allocation-Investment-Banking.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a><a class="btn btn-outline bm-btn" href="https://github.com/ege211/strategic-capital-allocation-investment-banking" target="_blank" rel="noopener noreferrer">Data on GitHub</a></div>
+        </article>
+        <article class="bm-item">
+          <div class="bm-area">Financial analysis · negative result</div>
+          <h4>Does the text of annual reports help predict profit margins?</h4>
+          <div class="f-num">No</div><div class="f-lab">p = 0.23 against accounting ratios alone</div>
+          <p class="bm-q"><strong>Found:</strong> the text added no predictive power for 30 US firms, and using all twelve text features made the forecasts worse.</p>
+          <p class="bm-m"><strong>Limit:</strong> a small test, with 20 forecasts in the test set and no financial firms.</p>
+          <div class="bm-links"><a class="btn btn-outline bm-btn" href="https://github.com/ege211/ai-assisted-equity-valuation" target="_blank" rel="noopener noreferrer">Code on GitHub</a></div>
+        </article>
+        <article class="bm-item">
+          <div class="bm-area">Banking crises</div>
+          <h4>Can public data warn of a banking crisis one year ahead?</h4>
+          <div class="f-num">4 &rarr; 9 of 19</div><div class="f-lab">Crises caught after adding credit and current-account data</div>
+          <p class="bm-q"><strong>Found:</strong> two more indicators raised the number of crises caught across 76 economies.</p>
+          <p class="bm-m"><strong>Limit:</strong> all nine began in 2008. The model caught none of the 4 crises that began in other years, so the result is unstable over time.</p>
+          <div class="bm-links"><a class="btn btn-outline bm-btn" href="https://github.com/ege211/global-financial-crisis-ews" target="_blank" rel="noopener noreferrer">Code on GitHub</a></div>
+        </article>
+        <article class="bm-item">
+          <div class="bm-area">Cost of money in Turkey</div>
+          <h4>How far below inflation was Turkey's policy rate?</h4>
+          <div class="f-num">&minus;40.9%</div><div class="f-lab">Real policy rate, November 2022</div>
+          <p class="bm-q"><strong>Found:</strong> in November 2022 the policy rate was 9% and annual inflation was 84.4%. At that rate, money borrowed in lira was worth much less when it was paid back.</p>
+          <p class="bm-m"><strong>Limit:</strong> this uses past inflation and the policy rate. Firms borrow at higher bank rates, which are not in the data.</p>
+          <div class="bm-links"><a class="btn btn-outline bm-btn" href="#firmfinance">Chart and calculator</a><a class="btn btn-outline bm-btn" href="#taylor">Taylor rule check</a></div>
+        </article>
       </div>
 
-      <div class="card" style="margin-top:24px;">
-        <h3 style="font-family:'Playfair Display', serif; font-size:19px; color:var(--accent); margin-bottom:12px;">Why I built this</h3>
-        <p style="font-size:14px; color:var(--fg-dim); line-height:1.7; text-align:justify; margin-bottom:12px;">
+      <div class="card">
+        <h3 class="card-h">Why I built this</h3>
+        <p class="body-p">
           Living in a country with high inflation made me want to look at the data, not only the headlines. So I compared the same two measures, real GDP growth and inflation, in five economies from 2019 to 2025. Turkey’s inflation was far higher than in the other four.
         </p>
-        <p style="font-size:14px; color:var(--fg-dim); line-height:1.7; text-align:justify;">
+        <p class="body-p">
           My work follows one question. First, how much people trust institutions: my essays on Turkey’s central bank and the lira. Then, how firms decide when they cannot trust the system around them: my projects on company annual reports (10-Ks) and investment banks. Then, how a firm keeps control of its own system: my Inditex case study. The numbers show me what happened, but they do not prove why. Working with API data also showed me that definitions and missing data matter, and that correlation is not causation.
         </p>
-        <div class="project-grid">
-          <div class="project-step"><div class="step-label">Question</div><h3>What changed?</h3><p>Compare annual real GDP growth and consumer-price inflation, 2019 to 2025.</p></div>
-          <div class="project-step"><div class="step-label">Method</div><h3>Public data</h3><p>Take the indicators from the World Bank API and show them in an interactive chart.</p></div>
-          <div class="project-step"><div class="step-label">Finding</div><h3>Different paths</h3><p>In the same period, Turkey’s inflation was far higher than in the other four economies.</p></div>
-          <div class="project-step"><div class="step-label">Next step</div><h3>Test a rule</h3><p>Done: a <a href="#taylor" onclick="document.getElementById('nav-datalab').click(); setTimeout(() => document.getElementById('taylor').scrollIntoView({behavior:'smooth'}), 60); return false;">Taylor rule check</a> compares Turkey's policy rate with a simple rule, 2019 to 2026. Next: add the inflation people expected.</p></div>
-        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">What I got wrong and corrected</h3>
+        <ul class="source-list fixes">
+          <li><strong>Wrong numbers in my own dataset.</strong> I found transcription errors in the investment banking data, collected the values again from SEC filings and rebuilt the paper. The original files are still in the repository. <span>11 Nov 2026</span></li>
+          <li><strong>A tool I could not support.</strong> I corrected the number of central bank governor changes, and removed an inflation simulator together with the claims based on it. <span>5 Nov 2026</span></li>
+          <li><strong>Weak sources.</strong> I revised all eight papers and replaced secondary sources with primary ones in three of them. <span>10 Nov 2026</span></li>
+        </ul>
+        <p class="chart-note" style="margin:12px 0 0;">Every change is listed in the <a href="#changelog">changelog</a>, and every dataset with its source in <a href="#data-sources">Methods &amp; Sources</a>.</p>
       </div>
 
       <div class="card">
         <h3 style="font-family:'Playfair Display', serif; font-size:20px; color:var(--fg); margin-bottom:6px;">How the work <span style="color:var(--accent)">connects</span></h3>
         <p style="font-size:13px; color:var(--fg-dim); line-height:1.6;">
-          The eight written pieces and the Data Lab fall into four themes. They start with Turkey’s inflation and currency, then a fund run in Borsa Istanbul, then institutions and firm strategy. Click a title to read the PDF.
+          My essays and the Data Lab fall into four themes. Click a title to read the PDF. All eight written pieces are in <a href="#research">Essays &amp; Papers</a>, and the four data projects in <a href="#coderepos">GitHub Projects</a>.
         </p>
 
         <div class="pillar-grid">
@@ -517,22 +580,6 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
           </div>
         </div>
 
-        <!-- Open-Source Repositories Spotlight Card -->
-        <div class="card" style="border-left:4px solid var(--accent); background:linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); margin-top:20px;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
-            <div style="flex:1; min-width:280px;">
-              <div class="badge" style="background:#e0e7ff; color:#1e3a8a; margin-bottom:8px; font-weight:600;">GitHub Projects</div>
-              <h3 style="font-family:'Playfair Display', serif; font-size:19px; color:var(--accent); margin:0 0 6px 0;">Research Projects on GitHub</h3>
-              <p style="font-size:13.5px; color:#475569; margin:0; line-height:1.55;">
-                Four projects with their data and files: warning signs of banking crises in 76 economies, how eight investment banks use their profits (40 10-K filings), whether annual-report text predicts profit margins (30 firms), and Arsenal FC finances over 10 seasons.
-              </p>
-            </div>
-            <button class="btn" onclick="document.getElementById('nav-coderepos').click();" style="align-self:center; white-space:nowrap; padding:10px 18px;">
-              See the 4 projects &rarr;
-            </button>
-          </div>
-        </div>
-
       </div>
     </div>
     <!-- ========================================== -->
@@ -545,17 +592,17 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
       </div>
 
       <div style="display:grid; grid-template-columns:1fr; gap:22px; margin-top:20px;">
-        <div class="pub-card" style="border:1px solid #e2e8f0; border-radius:8px; padding:22px; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div class="pub-card repo-card">
           <div class="pub-metadata" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span style="background:#eff6ff; color:#1e40af; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">Sports Economics</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">Arsenal FC annual reports</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">10 seasons (2015/16 to 2024/25)</span>
+            <span class="repo-tag">Sports Economics</span>
+            <span class="repo-tag">Arsenal FC annual reports</span>
+            <span class="repo-tag">10 seasons (2015/16 to 2024/25)</span>
           </div>
-          <h3 class="pub-title" style="font-family:'Playfair Display', serif; font-size:20px; color:#0f172a; margin:0 0 10px 0;">Arsenal FC: Club Finances and Results on the Pitch</h3>
-          <div style="background:rgba(30,58,138,0.04); border-left:3px solid var(--accent); padding:10px 14px; margin-bottom:12px; border-radius:0 6px 6px 0; font-size:13px; color:#1e293b; line-height:1.5;">
+          <h3 class="pub-title">Arsenal FC: Club Finances and Results on the Pitch</h3>
+          <div class="research-question">
             <strong>Question:</strong> To what extent were changes in Arsenal’s revenue, wages and transfer spending associated with changes in league performance?
           </div>
-          <div style="font-size:13.5px; color:#334155; line-height:1.6; margin-bottom:14px;">
+          <div class="repo-body">
             <p style="margin:0 0 8px 0;"><strong>Data and method:</strong> A 10-season dataset from Arsenal’s audited accounts (Companies House), 128 transfers and public match statistics (points, goal difference, expected-goal difference). I compare how the money and the results moved together, including with a one-season lag.</p>
             <p style="margin:0;"><strong>Result and limit:</strong> Transfer spending was more closely linked to the next season’s expected points than to the same season’s (r = 0.62, nine season pairs). The limit is the size: nine pairs from one club. I treat it as a pattern to test, not as proof.</p>
           </div>
@@ -565,19 +612,19 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
           </div>
         </div>
 
-        <div class="pub-card" style="border:1px solid #e2e8f0; border-radius:8px; padding:22px; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div class="pub-card repo-card">
           <div class="pub-metadata" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span style="background:#eff6ff; color:#1e40af; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">Company Valuation</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">SEC Form 10-K filings</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">Python · Streamlit</span>
+            <span class="repo-tag">Company Valuation</span>
+            <span class="repo-tag">SEC Form 10-K filings</span>
+            <span class="repo-tag">Python · Streamlit</span>
           </div>
-          <h3 class="pub-title" style="font-family:'Playfair Display', serif; font-size:20px; color:#0f172a; margin:0 0 10px 0;">Do Company Annual Reports Help Predict Future Profit Margins?</h3>
-          <div style="background:rgba(30,58,138,0.04); border-left:3px solid var(--accent); padding:10px 14px; margin-bottom:12px; border-radius:0 6px 6px 0; font-size:13px; color:#1e293b; line-height:1.5;">
+          <h3 class="pub-title">Do Company Annual Reports Help Predict Future Profit Margins?</h3>
+          <div class="research-question">
             <strong>Question:</strong> Does the written text in U.S. company annual reports (Form 10-K) add useful information for predicting future operating margins, beyond standard accounting numbers?
           </div>
-          <div style="font-size:13.5px; color:#334155; line-height:1.6; margin-bottom:14px;">
+          <div class="repo-body">
             <p style="margin:0 0 8px 0;"><strong>Data and method:</strong> 10-K filings and financial data from SEC EDGAR for 30 US non-financial firms, 2014 to 2024. I test whether text features improve forecasts of changes in operating margin, using only information public at each filing date (no “looking ahead”). The repository also has a simple discounted-cash-flow valuation tool and a dashboard.</p>
-            <p style="margin:0;"><strong>Result and limit:</strong> Negative. The text added no predictive power over accounting ratios (p = 0.23), and adding all twelve text features made the forecasts worse. The limit is the sample: 30 firms, and no financial firms.</p>
+            <p style="margin:0;"><strong>Result and limit:</strong> Negative. The text added no predictive power over accounting ratios (p = 0.23), and adding all twelve text features made the forecasts worse. The limit is the sample: 30 firms, 20 forecasts in the test set, and no financial firms.</p>
           </div>
           <div class="pub-actions" style="display:flex; flex-wrap:wrap; gap:10px;">
             <a class="btn" href="https://github.com/ege211/ai-assisted-equity-valuation" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
@@ -585,17 +632,17 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
           </div>
         </div>
 
-        <div class="pub-card" style="border:1px solid #e2e8f0; border-radius:8px; padding:22px; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div class="pub-card repo-card">
           <div class="pub-metadata" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span style="background:#eff6ff; color:#1e40af; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">Banking Crises</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">World Bank + IMF crisis dates</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">Python</span>
+            <span class="repo-tag">Banking Crises</span>
+            <span class="repo-tag">World Bank + IMF crisis dates</span>
+            <span class="repo-tag">Python</span>
           </div>
-          <h3 class="pub-title" style="font-family:'Playfair Display', serif; font-size:20px; color:#0f172a; margin:0 0 10px 0;">Can Public Data Give Early Warning of Banking Crises?</h3>
-          <div style="background:rgba(30,58,138,0.04); border-left:3px solid var(--accent); padding:10px 14px; margin-bottom:12px; border-radius:0 6px 6px 0; font-size:13px; color:#1e293b; line-height:1.5;">
+          <h3 class="pub-title">Can Public Data Give Early Warning of Banking Crises?</h3>
+          <div class="research-question">
             <strong>Question:</strong> Using publicly available economic data, can simple models flag countries at higher risk of a systemic banking crisis one year ahead?
           </div>
-          <div style="font-size:13.5px; color:#334155; line-height:1.6; margin-bottom:14px;">
+          <div class="repo-body">
             <p style="margin:0 0 8px 0;"><strong>Data and method:</strong> World Bank indicators for 76 economies (1990 to 2025) and the IMF’s banking-crisis dates. For each year from 2000 to 2008, I test whether simple indicators flag a crisis one year ahead, training only on earlier years.</p>
             <p style="margin:0;"><strong>Result and limit:</strong> Adding private credit and current-account balances raised the crises caught from 4 to 9 of 19. But all nine were crises that began in 2008, flagged from 2007 data, and the model caught none of the 4 crises that began in other years. So the result is unstable over time. Random forests did not beat logistic regression.</p>
           </div>
@@ -605,17 +652,17 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
           </div>
         </div>
 
-        <div class="pub-card" style="border:1px solid #e2e8f0; border-radius:8px; padding:22px; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div class="pub-card repo-card">
           <div class="pub-metadata" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span style="background:#eff6ff; color:#1e40af; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">Investment Banking</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">40 SEC 10-K reports</span>
-            <span style="background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:12px;">8 U.S. firms (2020 to 2024)</span>
+            <span class="repo-tag">Investment Banking</span>
+            <span class="repo-tag">40 SEC 10-K reports</span>
+            <span class="repo-tag">8 U.S. firms (2020 to 2024)</span>
           </div>
-          <h3 class="pub-title" style="font-family:'Playfair Display', serif; font-size:20px; color:#0f172a; margin:0 0 10px 0;">How Do Investment Banks Use Their Profits?</h3>
-          <div style="background:rgba(30,58,138,0.04); border-left:3px solid var(--accent); padding:10px 14px; margin-bottom:12px; border-radius:0 6px 6px 0; font-size:13px; color:#1e293b; line-height:1.5;">
+          <h3 class="pub-title">How Do Investment Banks Use Their Profits?</h3>
+          <div class="research-question">
             <strong>Question:</strong> How did eight U.S. investment-banking firms split their capital between keeping reserves, reinvesting, and paying shareholders between 2020 and 2024?
           </div>
-          <div style="font-size:13.5px; color:#334155; line-height:1.6; margin-bottom:14px;">
+          <div class="repo-body">
             <p style="margin:0 0 8px 0;"><strong>Data and method:</strong> Figures I collected by hand from 40 Form 10-K reports of Goldman Sachs, Morgan Stanley, JPMorgan Chase, Stifel, Evercore, Lazard, Moelis and Jefferies. I compare the large banks with the smaller advisory firms.</p>
             <p style="margin:0;"><strong>Result and limit:</strong> Buybacks had no clear link to the banks’ next-year return on equity (r = -0.25, not significant). Goldman Sachs, Morgan Stanley and JPMorgan kept CET1 (regulatory capital) ratios of 13.1% to 17.4%. In the 2023 slowdown, the advisory boutiques kept paying their staff while fees fell, so pay rose to as much as 84% of revenue and margins at Lazard and Moelis turned negative. In November 2026 I rebuilt the dataset from SEC filings after finding transcription errors. The limit: eight firms show what they did, not why.</p>
           </div>
@@ -902,10 +949,10 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; color: var(--silver
 
         <div class="card" style="background: rgba(0,0,0,0.15); margin-bottom:20px;">
           <h3 style="font-family:'Playfair Display', serif; font-size:17px; color:var(--accent); margin-bottom:10px;">What I see in the chart</h3>
-          <p style="font-size:13px; color:var(--fg-dim); text-align:justify; line-height:1.7; margin-bottom:10px;">
+          <p style="font-size:13px; color:var(--fg-dim); line-height:1.7; margin-bottom:10px;">
             The clearest thing I see is that Turkey's inflation is far higher than the other four countries in these years. Turn on all five countries and the CPI line for Turkey sits well above the rest. The GDP growth lines are much closer together.
           </p>
-          <p style="font-size:13px; color:var(--fg-dim); text-align:justify; line-height:1.7;">
+          <p style="font-size:13px; color:var(--fg-dim); line-height:1.7;">
             Limits: the chart shows a pattern, not a cause. It cannot tell me why Turkey's inflation was higher. It has no interest-rate data; the Taylor rule check further down this page adds Turkey's policy rate. It also covers only five countries and seven years.
           </p>
         </div>
@@ -976,6 +1023,13 @@ Gap       = policy rate - rule rate   (below zero: looser than the rule)</div>
           </div>
         </div>
 
+      </div>
+      <div class="card" id="faq">
+        <h3 class="card-h">Questions about the chart</h3>
+        <details><summary>Why does Turkey's inflation move more sharply in this sample?</summary><p>The chart shows much larger year-to-year variation in Turkey's annual consumer-price inflation. The chart itself cannot say why. In my essays on Turkey's central bank and the lira, I argue that weak trust in the central bank was one reason, and the rate cuts that followed also played a part.</p></details>
+        <details><summary>Why examine these specific five economies?</summary><p>Turkey is my own country. The other four are large high-income economies whose inflation was low before 2021, so they show how far Turkey's inflation was from a typical rich-country path. Keeping it to five countries also keeps the chart easy to read.</p></details>
+        <details><summary>Why are the country growth paths different?</summary><p>In 2020, during COVID, output fell in the US, Germany, the UK and Japan, while Turkey still grew by 1.8%. In 2021 all five grew again, Turkey by 11.8%. The chart shows these differences but not their causes. Explaining them would need data on credit growth and government support, which this site does not have.</p></details>
+        <details><summary>Where does the data actually come from?</summary><p>Values are fetched dynamically from the World Bank Open Data API using indicators NY.GDP.MKTP.KD.ZG (Real GDP Growth) and FP.CPI.TOTL.ZG (CPI Inflation). If the API is momentarily unavailable, saved World Bank values are displayed.</p></details>
       </div>
     </div>
 
@@ -1147,7 +1201,7 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
         </div>
         <div id="inv-check" style="margin-top:26px; padding-top:18px; border-top:1px solid var(--border); scroll-margin-top:70px;">
         <h3 style="font-family:'Playfair Display', serif; color:var(--accent); font-size:19px; margin-bottom:8px;">Data check: how much stock do Inditex and H&amp;M hold?</h3>
-        <p style="font-size:14px; color:var(--fg-dim); line-height:1.75; margin-bottom:12px;">This check was added in December 2026, after the paper. The case argues that Inditex's fast link between store data and production lets it run on less stock. The published accounts of Inditex and H&amp;M for fiscal years 2019 to 2025 make that claim measurable.</p>
+        <p style="font-size:14px; color:var(--fg-dim); line-height:1.75; margin-bottom:12px;">This check was added in December 2026, after the paper. The paper says that short lead times mean less risk of unsold stock, but that I had no inventory data to measure this. The published accounts of Inditex and H&amp;M for fiscal years 2019 to 2025 allow a first look at how much stock each company holds.</p>
         <div class="ff-formula">Days of inventory = year-end inventories / cost of sales x 365</div>
         <p style="font-size:14px; color:var(--fg-dim); line-height:1.75; margin:10px 0 12px;">This is how many days of cost of sales the stock held at year end would cover. Fewer days means less stock relative to what the company sells.</p>
         <div class="chart-container" style="height:280px;"><canvas id="invChart" role="img" aria-label="Line chart of days of inventory, Inditex and H&amp;M, fiscal years 2019 to 2025"></canvas></div>
@@ -1164,7 +1218,7 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
           <li><strong>Two companies, one date a year.</strong> The comparison shows a difference in stock levels. It does not show that Inditex's business model causes it.</li>
         </ul>
         <div class="source-row" style="margin-top:8px;">
-          <p style="font-size: 11px; color: var(--silver); margin: 0;"><strong>Sources:</strong> Inditex annual reports and full-year results, FY2019 to FY2025; H&amp;M full-year reports, FY2019 to FY2025 (consolidated income statement and balance sheet). Each year's figures come from the company's own report; the file lists the report and link for every row. Retrieved 15 December 2026.</p>
+          <p style="font-size: 11px; color: var(--silver); margin: 0;"><strong>Sources:</strong> Inditex annual reports and full-year results, FY2019 to FY2025; H&amp;M full-year reports, FY2019 to FY2025 (consolidated income statement and balance sheet). Each year's figures come from the company's own report. H&amp;M later restated its 2022 cost of goods sold from SEK 110,276m to 110,183m; the first figure is used here, and the days do not change after rounding; the file lists the report and link for every row. Retrieved 15 December 2026.</p>
           <a class="btn btn-outline" href="data/inditex_hm_inventory.csv" download>Download the data (CSV)</a>
         </div>
         </div>
@@ -1263,10 +1317,10 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
       <div class="section-title">Methods & <span>Sources</span></div>
       <div class="section-subtitle">What the chart shows, what it cannot show, and how to get the same numbers yourself.</div>
       <div class="card">
-        <p style="font-size:14px; color:var(--fg-dim); line-height:1.7; text-align:justify">
+        <p style="font-size:14px; color:var(--fg-dim); line-height:1.7;">
           The chart uses two World Bank indicators: <code>NY.GDP.MKTP.KD.ZG</code> for annual real GDP growth and <code>FP.CPI.TOTL.ZG</code> for annual consumer-price inflation (CPI). The countries are Turkey, the US, Germany, the UK and Japan, and the years are 2019 to 2025. The page first shows saved values, then asks the World Bank API for the live numbers and replaces them. If the request fails, the saved values stay on screen.
         </p>
-        <p style="font-size:14px; color:var(--fg-dim); line-height:1.7; text-align:justify; margin-top:14px">
+        <p style="font-size:14px; color:var(--fg-dim); line-height:1.7; margin-top:14px">
           <strong style="color:var(--fg)">Limits:</strong> The World Bank chart only shows figures side by side. The Taylor rule check compares Turkey's policy rate with a simple rule, but it is a comparison, not a statistical test. It is a student project for comparing five economies, and it describes what happened without explaining why.
         </p>
       </div>
@@ -1296,7 +1350,7 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
       </div>
       <div class="card" id="changelog">
         <h3 style="font-family:'Playfair Display', serif; font-size:18px; color:var(--accent); margin-bottom:10px;">Changelog</h3>
-        <ul class="source-list"><li><strong>15 Dec 2026:</strong> Added a data check to the Inditex case: days of inventory at Inditex and H&amp;M, 2019 to 2025, from the companies' reports. Renamed the Corporate Strategy tab to Business &amp; Management and added an overview of the six business pieces and work experience.  Added November 2026 inflation and policy rate; re-checked every earlier month against the TCMB pages. Updated the CV.</li><li><strong>1 Dec 2026:</strong> Stated the assumptions behind the factoring example (90 days, 0.5% fee).</li><li><strong>22 Nov 2026:</strong> Extended the World Bank data to 2025. Missing values now show as n/a instead of a placeholder number.</li><li><strong>21 Nov 2026:</strong> Added the Taylor rule check to the Macro Data Lab.</li><li><strong>13 Nov 2026:</strong> Added Firm Finance Tools (real interest rate chart, factoring calculator) and the Corporate Strategy tab.</li><li><strong>11 Nov 2026:</strong> Rebuilt the investment banking dataset from SEC filings after finding transcription errors.</li><li><strong>10 Nov 2026:</strong> Revised all eight papers; in three of them, replaced secondary sources with primary ones (SPK, KAP, TCMB, EU).</li><li><strong>5 Nov 2026:</strong> Corrected the number of central bank governor changes and removed the WP-01 persistence simulator and the claims based on it.</li><li><strong>2 to 4 Oct 2026:</strong> Added the Arsenal FC and investment banking papers and linked the GitHub research projects.</li><li><strong>29 Sep 2026:</strong> First version: World Bank chart and the first essays.</li></ul>
+        <ul class="source-list"><li><strong>22 Dec 2026:</strong> New front page that starts with five results and their limits. Corrected two Turkish growth figures in the chart questions (1.8% in 2020 and 11.8% in 2021, as in the table). Corrected how the Inditex data check describes the paper, and noted a restated H&amp;M figure. Added the size of the test set to the annual-report project.</li><li><strong>15 Dec 2026:</strong> Added a data check to the Inditex case: days of inventory at Inditex and H&amp;M, 2019 to 2025, from the companies' reports. Renamed the Corporate Strategy tab to Business &amp; Management and added an overview of the six business pieces and work experience.  Added November 2026 inflation and policy rate; re-checked every earlier month against the TCMB pages. Updated the CV.</li><li><strong>1 Dec 2026:</strong> Stated the assumptions behind the factoring example (90 days, 0.5% fee).</li><li><strong>22 Nov 2026:</strong> Extended the World Bank data to 2025. Missing values now show as n/a instead of a placeholder number.</li><li><strong>21 Nov 2026:</strong> Added the Taylor rule check to the Macro Data Lab.</li><li><strong>13 Nov 2026:</strong> Added Firm Finance Tools (real interest rate chart, factoring calculator) and the Corporate Strategy tab.</li><li><strong>11 Nov 2026:</strong> Rebuilt the investment banking dataset from SEC filings after finding transcription errors.</li><li><strong>10 Nov 2026:</strong> Revised all eight papers; in three of them, replaced secondary sources with primary ones (SPK, KAP, TCMB, EU).</li><li><strong>5 Nov 2026:</strong> Corrected the number of central bank governor changes and removed the WP-01 persistence simulator and the claims based on it.</li><li><strong>2 to 4 Oct 2026:</strong> Added the Arsenal FC and investment banking papers and linked the GitHub research projects.</li><li><strong>29 Sep 2026:</strong> First version: World Bank chart and the first essays.</li></ul>
         <p class="chart-note" style="margin-top:10px;">The full history of every change is in the <a href="https://github.com/ege211/macroeconomic-data-lab/commits/main" target="_blank" rel="noopener noreferrer">repository's commit log</a>.</p>
       </div>
     </div>
@@ -1307,13 +1361,13 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
     <div class="card" style="margin-bottom:24px;">
       <div class="header-eyebrow" style="margin-bottom:6px;">About me</div>
       <h2 style="font-family:'Playfair Display', serif; font-size:21px; color:var(--fg); margin-bottom:4px;">Ege Umut <span style="color:var(--accent)">Can</span></h2>
-      <div style="font-family:'DM Mono', monospace; font-size:10.5px; color:var(--accent); margin-bottom:10px;">
+      <div style="font-family:'DM Mono', monospace; font-size:12px; color:var(--accent); margin-bottom:10px;">
         FMV Işık High School, Istanbul · Class of 2027 · Grade 11 GPA 90.0/100 · Grade 12 average 95.0/100 so far
       </div>
-      <p style="font-size:12.5px; color:var(--fg-dim); line-height:1.65; text-align:justify; margin-bottom:10px;">
+      <p style="font-size:14px; color:var(--fg-dim); line-height:1.65; margin-bottom:10px;">
         I am a 12th-grade student at FMV Işık High School in Istanbul. I live in a country with high inflation, so I want to understand inflation, economic policy and how companies make decisions. I built this site to put my essays next to public World Bank data.
       </p>
-      <div style="font-size:11.5px; color:var(--silver); margin-bottom:12px; line-height:1.6;">
+      <div class="about-facts">
         <strong style="color:var(--fg);">AP exams:</strong> Macroeconomics (score 5) and Microeconomics (score 3), self-studied because my school offers no AP courses.<br>
         <strong style="color:var(--fg);">UK Summer School:</strong> Docklands Academy London, June 2024 and 2025 (CEFR B2, B2+ and C1)<br>
         <strong style="color:var(--fg);">Internships:</strong> TEB Faktoring (Aug 2026), TEB Arval (Jan 2026), Tenda Technology (Aug 2026), Haber Tekstil (Jan to Feb 2026). Work placements at Hazev Restaurant and Limehouse Library Hotel, London (summers 2024 and 2025).<br>
@@ -1334,23 +1388,12 @@ Today's value    = Invoice / (1 + inflation) ^ (days / 365)</div>
         <button class="btn btn-outline" style="width:100%; text-align:center;" onclick="document.getElementById('nav-reading').click()">View Reading List &amp; Influences</button>
       </div>
     </div>
-
-    <div class="card">
-      <h2>Research Notes <span>& FAQ</span></h2>
-      <p style="font-size:11px; color:var(--silver); margin-bottom:14px; line-height:1.5;">
-        Questions behind the project. These are written notes, not a live AI assistant.
-      </p>
-      <div class="chat-box" id="chatBox">
-        <div class="msg system">Pick a question below. These are my own written answers, not generated live.</div>
-      </div>
-      <div id="faqChips" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
-    </div>
   </aside>
 
 </div>
 
 <footer>
-  Independent student research portfolio by <strong>Ege Umut Can</strong> &nbsp;·&nbsp; Data source: World Bank Open Data API v2 &nbsp;·&nbsp; <a href="https://github.com/ege211/macroeconomic-data-lab" target="_blank" rel="noopener noreferrer">Open-Source GitHub Repository</a> &nbsp;·&nbsp; Last updated: 15 December 2026
+  Macroeconomic Data Lab, the student research portfolio of <strong>Ege Umut Can</strong> &nbsp;·&nbsp; <a href="https://github.com/ege211/macroeconomic-data-lab" target="_blank" rel="noopener noreferrer">Open-Source GitHub Repository</a> &nbsp;·&nbsp; Last updated: 22 December 2026
 </footer>
 
 <script>
@@ -1386,6 +1429,14 @@ function show(sectionId, btnElement) {
   btnElement.setAttribute('aria-selected', 'true');
   if (location.hash !== '#' + sectionId) {
     history.replaceState(null, '', sectionId === 'home' ? location.pathname : '#' + sectionId);
+  }
+  const nav = btnElement.parentElement;
+  nav.scrollLeft = btnElement.offsetLeft - (nav.clientWidth - btnElement.offsetWidth) / 2;
+  // when the reader is far down the page, start the new tab from its title
+  const navTop = document.querySelector('header').offsetHeight;
+  if (window.scrollY > navTop) window.scrollTo(0, navTop);
+  if (sectionId === 'home' && homeInvChart) {
+    setTimeout(() => homeInvChart.resize(), 30);
   }
   if (sectionId === 'strategy' && invChart) {
     setTimeout(() => invChart.resize(), 30);
@@ -1559,49 +1610,6 @@ function exportDataCubeCSV() {
   document.body.removeChild(link);
 }
 
-const FAQ_ENTRIES = [
-  {
-    q: "Why does Turkey's inflation move more sharply in this sample?",
-    a: "The chart shows much larger year-to-year variation in Turkey's annual consumer-price inflation. The chart itself cannot say why. In my essays on Turkey's central bank and the lira, I argue that weak trust in the central bank was one reason, and the rate cuts that followed also played a part."
-  },
-  {
-    q: "Why examine these specific five economies?",
-    a: "Turkey is my own country. The other four are large high-income economies whose inflation was low before 2021, so they show how far Turkey's inflation was from a typical rich-country path. Keeping it to five countries also keeps the chart easy to read."
-  },
-  {
-    q: "Why are the country growth paths different?",
-    a: "In 2020, during COVID, output fell in the US, Germany, the UK and Japan, while Turkey still grew by 1.9%. In 2021 all five grew again, Turkey by 11.4%. The chart shows these differences but not their causes. Explaining them would need data on credit growth and government support, which this site does not have."
-  },
-  {
-    q: "Where does the data actually come from?",
-    a: "Values are fetched dynamically from the World Bank Open Data API using indicators NY.GDP.MKTP.KD.ZG (Real GDP Growth) and FP.CPI.TOTL.ZG (CPI Inflation). If the API is momentarily unavailable, saved World Bank values are displayed."
-  }
-];
-
-function renderFaqChips() {
-  const container = document.getElementById('faqChips');
-  if(!container) return;
-  container.innerHTML = '';
-  FAQ_ENTRIES.forEach((item, index) => {
-    const chip = document.createElement('button');
-    chip.className = 'faq-chip';
-    chip.innerText = item.q;
-    chip.onclick = () => showFaqAnswer(index);
-    container.appendChild(chip);
-  });
-}
-
-function showFaqAnswer(index) {
-  const chatBox = document.getElementById('chatBox');
-  if(!chatBox) return;
-  const item = FAQ_ENTRIES[index];
-  chatBox.innerHTML = `
-    <div class="msg user">${item.q}</div>
-    <div class="msg assistant">${item.a}</div>
-  `;
-  chatBox.scrollTop = chatBox.scrollHeight;
-}
-
 // Deep links: open the tab named in the URL hash, e.g. #research or #datalab
 function showFromHash() {
   const id = location.hash.slice(1) || 'home';
@@ -1653,7 +1661,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   fetchWorldBankData();
-  renderFaqChips();
 });
 
 function filterPapers(category, btnEl) {
@@ -1856,10 +1863,10 @@ initTaylor();
 
 // Inditex vs H&M days of inventory (data/inditex_hm_inventory.csv)
 const INV_DATA = {"years": [2019, 2020, 2021, 2022, 2023, 2024, 2025], "ix": [66.4, 94.0, 93.3, 83.1, 71.3, 74.4, 71.3], "hm": [125.2, 149.2, 144.9, 140.7, 118.4, 134.9, 121.5]};
-let invChart = null;
-function initInvChart(){
-  if (typeof Chart === 'undefined') return;
-  invChart = new Chart(document.getElementById('invChart').getContext('2d'), {
+let invChart = null, homeInvChart = null;
+function makeInvChart(canvasId){
+  if (typeof Chart === 'undefined') return null;
+  return new Chart(document.getElementById(canvasId).getContext('2d'), {
     type: 'line',
     data: { labels: INV_DATA.years.map(String), datasets: [
       { label: 'Inditex', data: INV_DATA.ix, borderColor: '#c8a96e', backgroundColor: '#c8a96e', borderWidth: 2, pointRadius: 3 },
@@ -1877,7 +1884,8 @@ function initInvChart(){
     }
   });
 }
-initInvChart();
+invChart = makeInvChart('invChart');
+homeInvChart = makeInvChart('homeInvChart');
 </script>
 
 <div id="pdfModalBackdrop" class="pdf-modal-backdrop" onclick="if(event.target === this) closePdfModal()" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
